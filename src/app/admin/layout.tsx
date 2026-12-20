@@ -5,7 +5,8 @@ export const metadata = {
   title: "Katerina's area · True Colors",
   robots: { index: false, follow: false },
   icons: { icon: "/icon-192.png", apple: "/icon-180.png" },
-  manifest: "/manifest.webmanifest",
+  // Only the admin pages link this file: the public site offers no "install app" prompt.
+  manifest: "/admin.webmanifest",
   appleWebApp: { capable: true, title: "True Colors", statusBarStyle: "default" as const },
 };
 
