@@ -11,15 +11,16 @@ import nodemailer from "nodemailer";
  */
 /** Returns null when sent, otherwise a short reason (also logged). */
 export async function sendEmail(to: string, subject: string, html: string, replyTo?: string): Promise<string | null> {
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD;
+  // Copying a code from a phone can bring invisible characters: keep only letters and digits.
+  const gmailUser = process.env.GMAIL_USER?.replace(/[^\x21-\x7e]/g, "").toLowerCase();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/[^a-zA-Z0-9]/g, "");
   if (gmailUser && gmailPass) {
     try {
       const transport = nodemailer.createTransport({
         host: "smtp.gmail.com",
         port: 465,
         secure: true,
-        auth: { user: gmailUser, pass: gmailPass.replace(/\s/g, "") },
+        auth: { user: gmailUser, pass: gmailPass },
       });
       await transport.sendMail({
         from: `"True Colors by Kat" <${gmailUser}>`,
@@ -30,7 +31,8 @@ export async function sendEmail(to: string, subject: string, html: string, reply
       });
     } catch (e) {
       console.error("E-mail not sent (Gmail):", e);
-      return `Gmail: ${e instanceof Error ? e.message : String(e)}`;
+      const masked = gmailUser.replace(/^(.).*(@.*)$/, "$1…$2");
+      return `Gmail: ${e instanceof Error ? e.message : String(e)} [account used: ${masked} (${gmailUser.length} characters), password: ${gmailPass.length} characters, should be 16]`;
     }
     return null;
   }
