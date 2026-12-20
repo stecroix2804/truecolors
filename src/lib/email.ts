@@ -6,7 +6,7 @@ import nodemailer from "nodemailer";
  * Sends an e-mail. Two ways, whichever is set up in Vercel:
  * - Gmail: GMAIL_USER + GMAIL_APP_PASSWORD (a Google "app password"), sent from that Gmail address.
  * - Resend: RESEND_API_KEY, sent from the site's domain (EMAIL_FROM).
- * Gmail wins if both are set. With neither, nothing is sent.
+ * Resend wins if both are set. With neither, nothing is sent.
  * replyTo makes the recipient's "Reply" go to the right person.
  */
 /** Returns null when sent, otherwise a short reason (also logged). */
@@ -14,7 +14,7 @@ export async function sendEmail(to: string, subject: string, html: string, reply
   // Copying a code from a phone can bring invisible characters: keep only letters and digits.
   const gmailUser = process.env.GMAIL_USER?.replace(/[^\x21-\x7e]/g, "").toLowerCase();
   const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/[^a-zA-Z0-9]/g, "");
-  if (gmailUser && gmailPass) {
+  if (gmailUser && gmailPass && !process.env.RESEND_API_KEY) {
     try {
       const transport = nodemailer.createTransport({
         host: "smtp.gmail.com",
