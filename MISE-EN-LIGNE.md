@@ -49,9 +49,7 @@ Sans Resend, le site fonctionne quand même, mais aucun e-mail n'est envoyé (ni
 | `STRIPE_WEBHOOK_SECRET` | le secret `whsec_…` |
 | `ADMIN_PASSWORD` | le mot de passe de l'espace Katerina (long !) |
 | `SESSION_SECRET` | une longue suite de caractères au hasard (au moins 32) |
-| `GMAIL_USER` | `truecolorsbykat@gmail.com` (e-mails envoyés depuis Gmail) |
-| `GMAIL_APP_PASSWORD` | le « mot de passe d'application » Google (16 lettres) |
-| `RESEND_API_KEY` | la clé Resend (facultatif, autre option que Gmail) |
+| `RESEND_API_KEY` | la clé Resend (envoi des e-mails) |
 | `EMAIL_FROM` | `True Colors by Kat <reservation@truecolorsbykat.lu>` (aucune boîte nécessaire) |
 
 4. Cliquer sur **Deploy**.
