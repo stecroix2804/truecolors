@@ -1,0 +1,138 @@
+import type { Lang } from "./types";
+
+export const LANGS: Lang[] = ["fr", "en"];
+
+export function isLang(x: string): x is Lang {
+  return x === "fr" || x === "en";
+}
+
+/** Picks the French or English field of a record, e.g. pick(service, "name", "en"). */
+export function pick<T extends Record<string, unknown>>(obj: T, field: string, lang: Lang): string {
+  const v = obj[`${field}_${lang}`] as string | undefined;
+  const fallback = obj[`${field}_${lang === "fr" ? "en" : "fr"}`] as string | undefined;
+  return v || fallback || "";
+}
+
+const fr = {
+  nav: { home: "Accueil", services: "Prestations", blog: "Actualités", book: "Réserver", about: "À propos" },
+  hero: {
+    kicker: "Analyse couleur au Luxembourg",
+    title: "Portez les couleurs qui vous révèlent",
+    text: "Découvrez la palette qui illumine votre teint, simplifie votre garde-robe et vous donne confiance, chaque jour.",
+    cta: "Réserver ma séance",
+    secondary: "Voir les prestations",
+  },
+  what: {
+    title: "Qu'est-ce que l'analyse couleur ?",
+    text: "À l'aide de tissus de couleur placés près de votre visage, sous une lumière neutre, nous observons comment chaque teinte agit sur votre peau, vos yeux et vos cheveux. Le résultat : votre saison, et une palette de couleurs qui vous ressemble.",
+    points: ["Un teint plus lumineux", "Des achats plus sûrs", "Un maquillage qui vous va", "Une garde-robe qui s'accorde"],
+  },
+  about: {
+    title: "Bonjour, je suis Katerina",
+    text: "Color Analyst passionnée, je vous accompagne pour découvrir les couleurs qui vous mettent en valeur, dans une atmosphère bienveillante et sans jugement.",
+  },
+  services: { title: "Prestations", from: "", minutes: "min", book: "Réserver" },
+  blog: { title: "Actualités", latest: "Dernières actualités", read: "Lire", empty: "Bientôt de nouvelles actualités.", back: "Toutes les actualités" },
+  booking: {
+    title: "Réserver une séance",
+    step1: "Choisissez une prestation",
+    step2: "Choisissez une date et une heure",
+    step3: "Vos coordonnées",
+    noSlots: "Aucun créneau disponible ce jour-là.",
+    loading: "Chargement…",
+    firstName: "Prénom",
+    lastName: "Nom",
+    email: "E-mail",
+    phone: "Téléphone",
+    message: "Un message pour Katerina (facultatif)",
+    code: "Code promo",
+    apply: "Appliquer",
+    codeOk: "Code appliqué",
+    codeBad: "Ce code n'est pas valable.",
+    subtotal: "Prix",
+    discount: "Réduction",
+    total: "Total à payer",
+    consent: "J'accepte que mes données soient utilisées pour gérer mon rendez-vous, selon la",
+    privacy: "politique de confidentialité",
+    pay: "Payer et confirmer",
+    confirmFree: "Confirmer",
+    paying: "Redirection vers le paiement…",
+    secure: "Paiement sécurisé par Stripe. Une facture vous est envoyée par e-mail.",
+    change: "Modifier",
+    prev: "Semaine précédente",
+    next: "Semaine suivante",
+    errorTaken: "Ce créneau vient d'être réservé. Merci d'en choisir un autre.",
+    errorGeneric: "Une erreur est survenue. Merci de réessayer.",
+    successTitle: "Merci, votre séance est réservée !",
+    successText: "Vous allez recevoir une confirmation et votre facture par e-mail. À très bientôt !",
+    cancelTitle: "Paiement annulé",
+    cancelText: "Votre séance n'a pas été réservée. Vous pouvez recommencer quand vous le souhaitez.",
+    again: "Revenir à la réservation",
+  },
+  footer: { contact: "Contact", legal: "Mentions légales", privacy: "Confidentialité", rights: "Tous droits réservés." },
+  invoice: { title: "Facture", number: "N°", date: "Date", to: "Facturé à", description: "Description", amount: "Montant", subtotal: "Prix", discount: "Réduction", total: "Total TTC", vat: "dont TVA", noVat: "TVA non applicable (régime de franchise)", paid: "Payée", print: "Imprimer / PDF" },
+};
+
+const en: typeof fr = {
+  nav: { home: "Home", services: "Services", blog: "News", book: "Book", about: "About" },
+  hero: {
+    kicker: "Colour analysis in Luxembourg",
+    title: "Wear the colours that bring you to life",
+    text: "Discover the palette that brightens your complexion, simplifies your wardrobe and gives you confidence, every day.",
+    cta: "Book my session",
+    secondary: "See the services",
+  },
+  what: {
+    title: "What is colour analysis?",
+    text: "With coloured fabrics placed near your face, under neutral light, we watch how each shade works with your skin, eyes and hair. The result: your season, and a colour palette that is truly yours.",
+    points: ["A brighter complexion", "Smarter shopping", "Make-up that suits you", "A wardrobe that works together"],
+  },
+  about: {
+    title: "Hello, I'm Katerina",
+    text: "A passionate Color Analyst, I help you find the colours that flatter you most, in a warm and judgement-free setting.",
+  },
+  services: { title: "Services", from: "", minutes: "min", book: "Book" },
+  blog: { title: "News", latest: "Latest news", read: "Read", empty: "News coming soon.", back: "All news" },
+  booking: {
+    title: "Book a session",
+    step1: "Choose a service",
+    step2: "Choose a date and time",
+    step3: "Your details",
+    noSlots: "No times available on this day.",
+    loading: "Loading…",
+    firstName: "First name",
+    lastName: "Last name",
+    email: "Email",
+    phone: "Phone",
+    message: "A message for Katerina (optional)",
+    code: "Discount code",
+    apply: "Apply",
+    codeOk: "Code applied",
+    codeBad: "This code is not valid.",
+    subtotal: "Price",
+    discount: "Discount",
+    total: "Total to pay",
+    consent: "I agree that my data is used to manage my appointment, as described in the",
+    privacy: "privacy policy",
+    pay: "Pay and confirm",
+    confirmFree: "Confirm",
+    paying: "Taking you to payment…",
+    secure: "Secure payment by Stripe. Your invoice is sent by email.",
+    change: "Change",
+    prev: "Previous week",
+    next: "Next week",
+    errorTaken: "This time has just been booked. Please choose another one.",
+    errorGeneric: "Something went wrong. Please try again.",
+    successTitle: "Thank you, your session is booked!",
+    successText: "You will receive a confirmation and your invoice by email. See you soon!",
+    cancelTitle: "Payment cancelled",
+    cancelText: "Your session was not booked. You can start again whenever you like.",
+    again: "Back to booking",
+  },
+  footer: { contact: "Contact", legal: "Legal notice", privacy: "Privacy", rights: "All rights reserved." },
+  invoice: { title: "Invoice", number: "No.", date: "Date", to: "Billed to", description: "Description", amount: "Amount", subtotal: "Price", discount: "Discount", total: "Total incl. VAT", vat: "of which VAT", noVat: "VAT not applicable (small business exemption)", paid: "Paid", print: "Print / PDF" },
+};
+
+export const dict = { fr, en };
+export type Dict = typeof fr;
+export const t = (lang: Lang): Dict => dict[lang];
