@@ -9,7 +9,8 @@ import nodemailer from "nodemailer";
  * Gmail wins if both are set. With neither, nothing is sent.
  * replyTo makes the recipient's "Reply" go to the right person.
  */
-export async function sendEmail(to: string, subject: string, html: string, replyTo?: string): Promise<void> {
+/** Returns null when sent, otherwise a short reason (also logged). */
+export async function sendEmail(to: string, subject: string, html: string, replyTo?: string): Promise<string | null> {
   const gmailUser = process.env.GMAIL_USER;
   const gmailPass = process.env.GMAIL_APP_PASSWORD;
   if (gmailUser && gmailPass) {
@@ -29,12 +30,13 @@ export async function sendEmail(to: string, subject: string, html: string, reply
       });
     } catch (e) {
       console.error("E-mail not sent (Gmail):", e);
+      return `Gmail: ${e instanceof Error ? e.message : String(e)}`;
     }
-    return;
+    return null;
   }
 
   const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+  if (!key) return "No e-mail service set up (GMAIL_USER and GMAIL_APP_PASSWORD are missing in Vercel).";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -46,7 +48,12 @@ export async function sendEmail(to: string, subject: string, html: string, reply
       html,
     }),
   });
-  if (!res.ok) console.error("E-mail not sent:", res.status, await res.text());
+  if (!res.ok) {
+    const text = await res.text();
+    console.error("E-mail not sent:", res.status, text);
+    return `Resend ${res.status}: ${text}`;
+  }
+  return null;
 }
 
 export function escapeHtml(s: string): string {

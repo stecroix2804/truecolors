@@ -6,6 +6,7 @@ import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/aut
 import { db } from "@/lib/db";
 import { cancelBooking } from "@/lib/bookings";
 import { getSettings } from "@/lib/data";
+import { sendEmail } from "@/lib/email";
 import { vatIncluded } from "@/lib/money";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -246,4 +247,13 @@ export async function createUploadUrl(fileName: string): Promise<{ path: string;
   fail(error);
   const { data: pub } = db().storage.from("media").getPublicUrl(path);
   return { path, token: data!.token, publicUrl: pub.publicUrl };
+}
+
+export async function sendTestEmail(): Promise<{ ok: boolean; message: string }> {
+  await requireAdmin();
+  const settings = await getSettings();
+  if (!settings.email) return { ok: false, message: "Add a contact email above first." };
+  const error = await sendEmail(settings.email, "Test email from your website",
+    "<p>Hello Katerina,</p><p>This is a test: booking confirmations will be sent the same way.</p>");
+  return error ? { ok: false, message: error } : { ok: true, message: `Sent to ${settings.email}. Check the inbox (and Spam).` };
 }

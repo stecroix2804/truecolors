@@ -1,5 +1,6 @@
 import { getSettings } from "@/lib/data";
 import { saveSettings } from "../../actions";
+import TestEmailButton from "@/components/admin/TestEmailButton";
 
 export default async function SettingsPage() {
   const s = await getSettings();
@@ -21,6 +22,11 @@ export default async function SettingsPage() {
         <div className="row">{f("slot_step_minutes", "Interval between offered times (minutes)")}<div /></div>
         <button className="btn">Save</button>
       </form>
+      <div className="card" style={{ marginTop: 24 }}>
+        <h3>Emails</h3>
+        <p className="muted">Sends a test message to the contact email, to check that booking confirmations go out.</p>
+        <TestEmailButton />
+      </div>
     </>
   );
 }
