@@ -14,14 +14,16 @@ export default async function Availability() {
   ]);
 
   // Group the offered times by day, and show who booked each one.
-  const byDay = new Map<string, { id: string; starts_at: string; bookedBy: string | null }[]>();
+  const byDay = new Map<string, { id: string; starts_at: string; bookedBy: string | null; pending: boolean }[]>();
   for (const sl of slots ?? []) {
     const t = new Date(sl.starts_at).getTime();
     const b = (bookings ?? []).find((x) => new Date(x.starts_at).getTime() <= t && t < new Date(x.ends_at).getTime());
     const c = b?.clients as unknown as { first_name: string; last_name: string } | null;
-    const bookedBy = b ? (c ? `${c.first_name} ${c.last_name}` : "Booked") + (b.status === "pending" ? " (paying…)" : "") : null;
+    const pending = b?.status === "pending";
+    const name = c ? `${c.first_name} ${c.last_name}` : "A client";
+    const bookedBy = b ? (pending ? `${name} is paying now – time held for 30 min` : `Booked by ${name}`) : null;
     const day = luxDateString(new Date(sl.starts_at));
-    byDay.set(day, [...(byDay.get(day) ?? []), { ...sl, bookedBy }]);
+    byDay.set(day, [...(byDay.get(day) ?? []), { ...sl, bookedBy, pending }]);
   }
 
   return (
@@ -38,6 +40,11 @@ export default async function Availability() {
       </form>
 
       <h2>Upcoming times</h2>
+      <p className="muted" style={{ fontSize: "0.9rem" }}>
+        <span className="badge">Free</span> can be booked on the website ·{" "}
+        <span className="badge confirmed">Booked by …</span> paid and confirmed ·{" "}
+        <span className="badge pending">… is paying now</span> the client is on the payment page; if she does not pay within 30 minutes, the time becomes free again automatically.
+      </p>
       {byDay.size === 0 && <p className="muted">No times added yet: clients cannot book for now.</p>}
       {[...byDay.entries()].map(([day, list]) => (
         <div key={day} className="card" style={{ marginBottom: 12 }}>
@@ -47,7 +54,7 @@ export default async function Availability() {
               <div key={sl.id} style={{ display: "flex", alignItems: "center", gap: 8, border: "1px solid var(--line)", borderRadius: 999, padding: "4px 6px 4px 14px" }}>
                 <span>{formatTime(sl.starts_at, "en")}</span>
                 {sl.bookedBy
-                  ? <span className="badge confirmed">{sl.bookedBy}</span>
+                  ? <span className={`badge ${sl.pending ? "pending" : "confirmed"}`} style={{ whiteSpace: "normal" }}>{sl.bookedBy}</span>
                   : <span className="badge">Free</span>}
                 {!sl.bookedBy && (
                   <form action={deleteSlot}><input type="hidden" name="id" value={sl.id} /><button className="btn ghost small" title="Remove this time">✕</button></form>
