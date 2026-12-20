@@ -66,11 +66,11 @@ export async function confirmBooking(bookingId: string, paymentIntent: string | 
     settings.email);
 
   await sendEmail(settings.email,
-    `Nouvelle réservation : ${client.first_name} ${client.last_name} – ${formatDateTime(booking.starts_at, "fr")}`,
-    `<p><strong>${escapeHtml(service.name_fr)}</strong><br>${formatDateTime(booking.starts_at, "fr")}</p>
+    `New booking: ${client.first_name} ${client.last_name} – ${formatDateTime(booking.starts_at, "en")}`,
+    `<p><strong>${escapeHtml(service.name_en || service.name_fr)}</strong><br>${formatDateTime(booking.starts_at, "en")}</p>
      <p>${escapeHtml(client.first_name)} ${escapeHtml(client.last_name)}<br>${escapeHtml(client.email)}<br>${escapeHtml(client.phone)}</p>
-     ${booking.client_message ? `<p>Message : ${escapeHtml(booking.client_message)}</p>` : ""}
-     <p>Payé : ${euros(booking.total_cents)}${booking.discount_code ? ` (code ${escapeHtml(booking.discount_code)})` : ""}</p>`,
+     ${booking.client_message ? `<p>Message: ${escapeHtml(booking.client_message)}</p>` : ""}
+     <p>Paid: ${euros(booking.total_cents, "en")}${booking.discount_code ? ` (code ${escapeHtml(booking.discount_code)})` : ""}</p>`,
     client.email);
 }
 

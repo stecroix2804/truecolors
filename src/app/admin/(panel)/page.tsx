@@ -14,13 +14,13 @@ export default async function Dashboard() {
   const revenue = (monthInvoices.data ?? []).reduce((sum, i) => sum + i.total_cents, 0);
   return (
     <>
-      <h1>Bonjour Katerina</h1>
+      <h1>Hello Katerina</h1>
       <div className="stats">
-        <div className="stat"><div className="muted">Rendez-vous à venir</div><div className="n">{upcoming.data?.length ?? 0}</div></div>
-        <div className="stat"><div className="muted">Encaissé ce mois-ci</div><div className="n">{euros(revenue)}</div></div>
-        <div className="stat"><div className="muted">Clientes</div><div className="n">{clients.count ?? 0}</div></div>
+        <div className="stat"><div className="muted">Upcoming appointments</div><div className="n">{upcoming.data?.length ?? 0}</div></div>
+        <div className="stat"><div className="muted">Received this month</div><div className="n">{euros(revenue, "en")}</div></div>
+        <div className="stat"><div className="muted">Clients</div><div className="n">{clients.count ?? 0}</div></div>
       </div>
-      <div className="toolbar"><h2 style={{ margin: 0 }}>Prochains rendez-vous</h2><Link href="/admin/bookings">Tout voir →</Link></div>
+      <div className="toolbar"><h2 style={{ margin: 0 }}>Next appointments</h2><Link href="/admin/bookings">See all →</Link></div>
       <BookingTable rows={(upcoming.data ?? []) as BookingRow[]} />
     </>
   );

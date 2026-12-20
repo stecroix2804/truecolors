@@ -22,7 +22,7 @@ function refreshSite() {
 export async function login(_: unknown, form: FormData): Promise<{ error?: string }> {
   // Slows down password guessing
   await new Promise((r) => setTimeout(r, 600));
-  if (!checkPassword(s(form, "password"))) return { error: "Mot de passe incorrect." };
+  if (!checkPassword(s(form, "password"))) return { error: "Wrong password." };
   await startSession();
   redirect("/admin");
 }
@@ -85,13 +85,13 @@ export async function createManualInvoice(form: FormData) {
   const clientId = s(form, "client_id");
   const subtotal = cents(s(form, "amount"));
   const discount = s(form, "discount") ? cents(s(form, "discount")) : 0;
-  if (!(subtotal > 0) || discount < 0 || discount > subtotal) throw new Error("Montant invalide");
+  if (!(subtotal > 0) || discount < 0 || discount > subtotal) throw new Error("Invalid amount");
   const settings = await getSettings();
   const { data: number, error } = await db().rpc("next_invoice_number");
   fail(error);
   const total = subtotal - discount;
   const { data, error: e2 } = await db().from("invoices").insert({
-    number, client_id: clientId, description: s(form, "description") || "Analyse couleur",
+    number, client_id: clientId, description: s(form, "description") || "Colour analysis",
     subtotal_cents: subtotal, discount_cents: discount, total_cents: total,
     vat_rate: settings.vat_rate, vat_cents: vatIncluded(total, settings.vat_rate), paid: s(form, "paid") === "1",
   }).select("id").single();
@@ -112,9 +112,9 @@ export async function saveCode(form: FormData) {
   const kind = s(form, "kind") === "fixed" ? "fixed" : "percent";
   const raw = s(form, "value").replace(",", ".");
   const value = kind === "fixed" ? Math.round(parseFloat(raw) * 100) : Math.round(parseFloat(raw));
-  if (!(value > 0) || (kind === "percent" && value > 100)) throw new Error("Valeur invalide");
+  if (!(value > 0) || (kind === "percent" && value > 100)) throw new Error("Invalid value");
   const code = s(form, "code").toUpperCase().replace(/\s+/g, "");
-  if (!code) throw new Error("Code manquant");
+  if (!code) throw new Error("Missing code");
   fail((await db().from("discount_codes").insert({
     code, kind, value,
     expires_at: s(form, "expires_at") ? new Date(s(form, "expires_at") + "T23:59:59").toISOString() : null,
@@ -140,7 +140,7 @@ export async function saveService(form: FormData) {
     duration_minutes: parseInt(s(form, "duration_minutes")), price_cents: cents(s(form, "price")),
     sort_order: parseInt(s(form, "sort_order") || "0"), active: s(form, "active") === "1",
   };
-  if (!row.name_fr || !(row.duration_minutes > 0) || !(row.price_cents >= 0)) throw new Error("Champs invalides");
+  if (!row.name_fr || !(row.duration_minutes > 0) || !(row.price_cents >= 0)) throw new Error("Invalid fields");
   if (id) fail((await db().from("services").update(row).eq("id", id)).error);
   else fail((await db().from("services").insert(row)).error);
   revalidatePath("/admin/services");

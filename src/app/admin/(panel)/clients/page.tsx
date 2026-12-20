@@ -12,24 +12,24 @@ export default async function Clients({ searchParams }: { searchParams: Promise<
   const clients = (data ?? []) as Client[];
   return (
     <>
-      <h1>Clientes</h1>
+      <h1>Clients</h1>
       <div className="toolbar">
         <form style={{ display: "flex", gap: 8, flex: 1, maxWidth: 420 }}>
-          <input name="q" defaultValue={q} placeholder="Rechercher un nom, un e-mail…" />
-          <button className="btn small">Chercher</button>
+          <input name="q" defaultValue={q} placeholder="Search a name, an email…" />
+          <button className="btn small">Search</button>
         </form>
-        <Link className="btn small" href="/admin/clients/new">+ Nouvelle cliente</Link>
+        <Link className="btn small" href="/admin/clients/new">+ New client</Link>
       </div>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Nom</th><th>Contact</th><th>Saison</th><th>Depuis</th></tr></thead>
+          <thead><tr><th>Name</th><th>Contact</th><th>Season</th><th>Since</th></tr></thead>
           <tbody>
             {clients.map((c) => (
               <tr key={c.id}>
                 <td><Link href={`/admin/clients/${c.id}`}>{c.first_name} {c.last_name}</Link></td>
                 <td>{c.email}<div className="muted">{c.phone}</div></td>
                 <td>{c.season || <span className="muted">—</span>}</td>
-                <td>{formatDate(c.created_at, "fr")}</td>
+                <td>{formatDate(c.created_at, "en")}</td>
               </tr>
             ))}
           </tbody>

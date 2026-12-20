@@ -20,10 +20,10 @@ export default async function AdminInvoice({ params }: { params: Promise<{ id: s
   return (
     <>
       <div className="no-print toolbar">
-        <Link href="/admin/invoices">← Factures</Link>
-        {!invoice.paid && <form action={markInvoicePaid}><input type="hidden" name="id" value={invoice.id} /><button className="btn small">Marquer comme payée</button></form>}
+        <Link href="/admin/invoices">← Invoices</Link>
+        {!invoice.paid && <form action={markInvoicePaid}><input type="hidden" name="id" value={invoice.id} /><button className="btn small">Mark as paid</button></form>}
       </div>
-      <p className="no-print muted" style={{ fontSize: "0.9rem" }}>Lien à envoyer à la cliente : <a href={link}>{link}</a></p>
+      <p className="no-print muted" style={{ fontSize: "0.9rem" }}>Link to send to the client: <a href={link}>{link}</a></p>
       <InvoiceView invoice={invoice} client={client} settings={settings} lang={client.language} />
     </>
   );

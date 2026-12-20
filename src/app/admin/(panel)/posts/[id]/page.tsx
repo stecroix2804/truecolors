@@ -16,13 +16,13 @@ export default async function EditPost({ params }: { params: Promise<{ id: strin
   }
   return (
     <>
-      <Link href="/admin/posts">← Actualités</Link>
-      <h1 style={{ marginTop: 12 }}>{post ? "Modifier l'article" : "Nouvel article"}</h1>
+      <Link href="/admin/posts">← News</Link>
+      <h1 style={{ marginTop: 12 }}>{post ? "Edit post" : "New post"}</h1>
       <PostEditor post={post} supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""} supabaseAnonKey={process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? ""} />
       {post && (
         <form action={deletePost} style={{ marginTop: 24 }}>
           <input type="hidden" name="id" value={post.id} />
-          <button className="btn danger small">Supprimer l'article</button>
+          <button className="btn danger small">Delete post</button>
         </form>
       )}
     </>

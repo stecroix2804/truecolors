@@ -16,7 +16,7 @@ export default function PostEditor({ post, supabaseUrl, supabaseAnonKey }: { pos
 
   async function upload(file: File, target: "cover" | "video") {
     setError("");
-    if (file.size > MAX_MB * 1024 * 1024) { setError(`Fichier trop lourd (max ${MAX_MB} Mo). Pour une longue vidéo, publiez-la sur YouTube et collez le lien.`); return; }
+    if (file.size > MAX_MB * 1024 * 1024) { setError(`File too large (max ${MAX_MB} MB). For a long video, post it on YouTube and paste the link.`); return; }
     setUploading(target);
     try {
       const { path, token, publicUrl } = await createUploadUrl(file.name);
@@ -24,7 +24,7 @@ export default function PostEditor({ post, supabaseUrl, supabaseAnonKey }: { pos
       if (error) throw error;
       if (target === "cover") setCover(publicUrl); else setVideo(publicUrl);
     } catch (e) {
-      setError("L'envoi a échoué : " + (e instanceof Error ? e.message : String(e)));
+      setError("Upload failed: " + (e instanceof Error ? e.message : String(e)));
     } finally {
       setUploading("");
     }
@@ -34,39 +34,39 @@ export default function PostEditor({ post, supabaseUrl, supabaseAnonKey }: { pos
     <form action={savePost} className="card">
       <input type="hidden" name="id" value={post?.id ?? ""} />
       <div className="row">
-        <div className="field"><label>Titre (français)</label><input name="title_fr" defaultValue={post?.title_fr} required /></div>
-        <div className="field"><label>Title (English)</label><input name="title_en" defaultValue={post?.title_en} /></div>
+        <div className="field"><label>Title (French)</label><input name="title_fr" defaultValue={post?.title_fr} /></div>
+        <div className="field"><label>Title (English)</label><input name="title_en" defaultValue={post?.title_en} required /></div>
       </div>
       <div className="row">
-        <div className="field"><label>Texte (français)</label><textarea name="body_fr" defaultValue={post?.body_fr} style={{ minHeight: 260 }} /></div>
+        <div className="field"><label>Text (French)</label><textarea name="body_fr" defaultValue={post?.body_fr} style={{ minHeight: 260 }} /></div>
         <div className="field"><label>Text (English)</label><textarea name="body_en" defaultValue={post?.body_en} style={{ minHeight: 260 }} /></div>
       </div>
-      <p className="muted" style={{ fontSize: "0.85rem", marginTop: -8 }}>Si la version anglaise est vide, le texte français est affiché aux visiteurs anglophones.</p>
+      <p className="muted" style={{ fontSize: "0.85rem", marginTop: -8 }}>If one language is left empty, visitors see the text in the other language.</p>
 
       <div className="row">
         <div className="field">
-          <label>Photo principale</label>
+          <label>Main photo</label>
           {cover && <img src={cover} alt="" style={{ maxHeight: 180, borderRadius: 10, marginBottom: 8 }} />}
           <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], "cover")} />
-          {uploading === "cover" && <div className="muted">Envoi en cours…</div>}
-          {cover && <button type="button" className="btn ghost small" style={{ marginTop: 6 }} onClick={() => setCover("")}>Retirer la photo</button>}
+          {uploading === "cover" && <div className="muted">Uploading…</div>}
+          {cover && <button type="button" className="btn ghost small" style={{ marginTop: 6 }} onClick={() => setCover("")}>Remove photo</button>}
           <input type="hidden" name="cover_url" value={cover} />
         </div>
         <div className="field">
-          <label>Vidéo : fichier, ou lien YouTube / Vimeo</label>
+          <label>Video: file, or YouTube / Vimeo link</label>
           {video && /\.(mp4|mov|webm|m4v)(\?|$)/i.test(video) && <video src={video} controls style={{ maxHeight: 180, borderRadius: 10, marginBottom: 8 }} />}
           <input type="file" accept="video/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], "video")} />
-          {uploading === "video" && <div className="muted">Envoi en cours… (cela peut prendre une minute)</div>}
+          {uploading === "video" && <div className="muted">Uploading… (this can take a minute)</div>}
           <input name="video_url" value={video} onChange={(e) => setVideo(e.target.value)} placeholder="https://youtube.com/…" style={{ marginTop: 8 }} />
         </div>
       </div>
       {error && <p className="error">{error}</p>}
 
       <div className="field" style={{ maxWidth: 300 }}>
-        <label>Statut</label>
-        <select name="published" defaultValue={post?.published ? "1" : "0"}><option value="0">Brouillon (invisible)</option><option value="1">Publié sur le site</option></select>
+        <label>Status</label>
+        <select name="published" defaultValue={post?.published ? "1" : "0"}><option value="0">Draft (hidden)</option><option value="1">Published on the site</option></select>
       </div>
-      <button className="btn" disabled={Boolean(uploading)}>Enregistrer</button>
+      <button className="btn" disabled={Boolean(uploading)}>Save</button>
     </form>
   );
 }

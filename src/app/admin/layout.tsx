@@ -2,7 +2,7 @@ import "../globals.css";
 import { serif, sans } from "../fonts";
 
 export const metadata = {
-  title: "Espace Katerina · True Colors",
+  title: "Katerina's area · True Colors",
   robots: { index: false, follow: false },
   icons: { icon: "/icon-192.png", apple: "/icon-180.png" },
   manifest: "/manifest.webmanifest",
@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function AdminRoot({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
