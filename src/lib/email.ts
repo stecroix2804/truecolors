@@ -8,7 +8,7 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.EMAIL_FROM || "True Colors by Kat <contact@truecolors.lu>",
+      from: process.env.EMAIL_FROM || "True Colors by Kat <contact@truecolorsbykat.lu>",
       to: [to],
       subject,
       html,

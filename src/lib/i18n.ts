@@ -16,8 +16,8 @@ export function pick<T extends Record<string, unknown>>(obj: T, field: string, l
 const fr = {
   nav: { home: "Accueil", services: "Prestations", blog: "Actualités", book: "Réserver", about: "À propos" },
   hero: {
-    kicker: "Analyse couleur au Luxembourg",
-    title: "Portez les couleurs qui vous révèlent",
+    kicker: "Analyse couleur en personne · Kehlen, Luxembourg",
+    title: "Révélez vos plus belles couleurs",
     text: "Découvrez la palette qui illumine votre teint, simplifie votre garde-robe et vous donne confiance, chaque jour.",
     cta: "Réserver ma séance",
     secondary: "Voir les prestations",
@@ -29,7 +29,8 @@ const fr = {
   },
   about: {
     title: "Bonjour, je suis Katerina",
-    text: "Color Analyst passionnée, je vous accompagne pour découvrir les couleurs qui vous mettent en valeur, dans une atmosphère bienveillante et sans jugement.",
+    text: "Color Analyst passionnée, je vous reçois à Kehlen pour une séance en personne de deux heures. Ensemble, nous trouvons votre palette parmi 35 palettes, dans une atmosphère bienveillante et sans jugement.",
+    credential: "Certifiée International Image Institute – Mastery (35 palettes)",
   },
   services: { title: "Prestations", from: "", minutes: "min", book: "Réserver" },
   blog: { title: "Actualités", latest: "Dernières actualités", read: "Lire", empty: "Bientôt de nouvelles actualités.", back: "Toutes les actualités" },
@@ -76,8 +77,8 @@ const fr = {
 const en: typeof fr = {
   nav: { home: "Home", services: "Services", blog: "News", book: "Book", about: "About" },
   hero: {
-    kicker: "Colour analysis in Luxembourg",
-    title: "Wear the colours that bring you to life",
+    kicker: "In-person colour analysis · Kehlen, Luxembourg",
+    title: "Reveal your best colours",
     text: "Discover the palette that brightens your complexion, simplifies your wardrobe and gives you confidence, every day.",
     cta: "Book my session",
     secondary: "See the services",
@@ -89,7 +90,8 @@ const en: typeof fr = {
   },
   about: {
     title: "Hello, I'm Katerina",
-    text: "A passionate Color Analyst, I help you find the colours that flatter you most, in a warm and judgement-free setting.",
+    text: "A passionate Color Analyst, I welcome you in Kehlen for a two-hour in-person session. Together we find your palette among 35 palettes, in a warm and judgement-free setting.",
+    credential: "International Image Institute Mastery Certified (35 palettes)",
   },
   services: { title: "Services", from: "", minutes: "min", book: "Book" },
   blog: { title: "News", latest: "Latest news", read: "Read", empty: "News coming soon.", back: "All news" },

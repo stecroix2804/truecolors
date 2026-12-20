@@ -10,7 +10,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const s = dbConfigured() ? await getSettings().catch(() => null) : null;
-  const email = s?.email || "contact@truecolors.lu";
+  const email = s?.email || "contact@truecolorsbykat.lu";
   if (lang === "fr") return (
     <section className="section"><div className="narrow">
       <h1>Politique de confidentialité</h1>

@@ -4,6 +4,7 @@ import { serif, sans } from "../fonts";
 export const metadata = {
   title: "Espace Katerina · True Colors",
   robots: { index: false, follow: false },
+  icons: { icon: "/icon-192.png", apple: "/icon-180.png" },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "True Colors", statusBarStyle: "default" as const },
 };

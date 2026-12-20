@@ -19,7 +19,7 @@ export default async function LegalPage({ params }: { params: Promise<{ lang: st
         <p>
           {s?.business_name || "True Colors by Kat"} – {s?.owner_name || "Katerina"}<br />
           {s?.address}<br />
-          {fr ? "E-mail" : "Email"} : {s?.email || "contact@truecolors.lu"}{s?.phone && <><br />{fr ? "Téléphone" : "Phone"} : {s.phone}</>}<br />
+          {fr ? "E-mail" : "Email"} : {s?.email || "contact@truecolorsbykat.lu"}{s?.phone && <><br />{fr ? "Téléphone" : "Phone"} : {s.phone}</>}<br />
           {s?.business_permit && <>{fr ? "Autorisation d'établissement n°" : "Business permit no."} {s.business_permit}<br /></>}
           {s?.vat_number && <>{fr ? "N° TVA" : "VAT no."} : {s.vat_number}</>}
         </p>

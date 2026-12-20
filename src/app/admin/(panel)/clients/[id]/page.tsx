@@ -44,7 +44,8 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         </div>
         <div className="row">
           <div className="field"><label>Saison (résultat de l'analyse)</label>
-            <select name="season" defaultValue={client?.season ?? ""}>{SEASONS.map((s) => <option key={s} value={s}>{s || "—"}</option>)}</select>
+            <input name="season" list="seasons" defaultValue={client?.season ?? ""} placeholder="Ex. Soft Autumn, ou le nom de sa palette" />
+            <datalist id="seasons">{SEASONS.filter(Boolean).map((s) => <option key={s} value={s} />)}</datalist>
           </div>
           <div className="field"><label>Langue</label>
             <select name="language" defaultValue={client?.language ?? "fr"}><option value="fr">Français</option><option value="en">English</option></select>
@@ -76,9 +77,9 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             <summary style={{ cursor: "pointer", fontWeight: 600 }}>+ Créer une facture manuelle (séance payée sur place, cadeau…)</summary>
             <form action={createManualInvoice} style={{ marginTop: 16 }}>
               <input type="hidden" name="client_id" value={client.id} />
-              <div className="field"><label>Description</label><input name="description" required defaultValue="Analyse couleur complète" /></div>
+              <div className="field"><label>Description</label><input name="description" required defaultValue="Analyse couleur en personne (2 h)" /></div>
               <div className="row">
-                <div className="field"><label>Prix TTC (€)</label><input name="amount" required inputMode="decimal" placeholder="190" /></div>
+                <div className="field"><label>Prix TTC (€)</label><input name="amount" required inputMode="decimal" placeholder="125" /></div>
                 <div className="field"><label>Réduction (€, facultatif)</label><input name="discount" inputMode="decimal" placeholder="0" /></div>
               </div>
               <label className="check field"><input type="checkbox" name="paid" value="1" defaultChecked /> Déjà payée</label>

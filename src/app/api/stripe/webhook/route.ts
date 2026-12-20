@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { confirmBooking } from "@/lib/bookings";
 
 // Stripe calls this address after each payment. Set it up in Stripe: Developers > Webhooks >
-// https://truecolors.lu/api/stripe/webhook, events checkout.session.completed and checkout.session.expired.
+// https://truecolorsbykat.lu/api/stripe/webhook, events checkout.session.completed and checkout.session.expired.
 export async function POST(req: Request) {
   const signature = req.headers.get("stripe-signature");
   const secret = process.env.STRIPE_WEBHOOK_SECRET;

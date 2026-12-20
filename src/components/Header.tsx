@@ -10,8 +10,7 @@ export default function Header({ lang, path = "" }: { lang: Lang; path?: string 
       <Swatches />
       <div className="container">
         <Link href={`/${lang}`} className="brand">
-          {/* Replace with the logo: put the file at public/logo.png and use <img src="/logo.png" alt="True Colors by Kat" /> */}
-          True Colors <span className="muted" style={{ fontSize: "1rem" }}>by Kat</span>
+          <img src="/logo.png" alt="True Colors by Kat" width={98} height={48} />
         </Link>
         <nav className="nav">
           <Link className="hide-sm" href={`/${lang}/services`}>{d.nav.services}</Link>

@@ -4,7 +4,6 @@ import { isLang, pick, t } from "@/lib/i18n";
 import { getActiveServices, getPublishedPosts } from "@/lib/data";
 import { dbConfigured } from "@/lib/db";
 import { euros } from "@/lib/money";
-import { SEASON_COLORS } from "@/components/Swatches";
 import PostCard from "@/components/PostCard";
 
 export const revalidate = 300;
@@ -16,9 +15,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const [services, posts] = dbConfigured()
     ? await Promise.all([getActiveServices().catch(() => []), getPublishedPosts(3).catch(() => [])])
     : [[], []];
-
-  // A colour wheel of the seasons, drawn with CSS
-  const wheel = `conic-gradient(${SEASON_COLORS.map((c, i) => `${c} ${(i * 100) / SEASON_COLORS.length}% ${((i + 1) * 100) / SEASON_COLORS.length}%`).join(", ")})`;
 
   return (
     <>
@@ -33,9 +29,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <Link className="btn ghost" href={`/${lang}/services`}>{d.hero.secondary}</Link>
             </div>
           </div>
-          <div className="palette-art" aria-hidden>
-            <span style={{ background: wheel }} />
-            <span style={{ inset: "22%", borderRadius: "50%", background: "var(--cream)" }} />
+          <div className="palette-art">
+            <img src="/logo-square.jpg" alt="True Colors by Kat – Color analysis, reveal your best colors" />
           </div>
         </div>
       </section>
@@ -70,6 +65,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="narrow center">
           <h2>{d.about.title}</h2>
           <p className="muted" style={{ fontSize: "1.1rem" }}>{d.about.text}</p>
+          <p><span className="credential">{d.about.credential}</span></p>
           <a href="https://instagram.com/truecolorsbykat" target="_blank" rel="noopener">@truecolorsbykat</a>
         </div>
       </section>

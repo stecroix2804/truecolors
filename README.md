@@ -1,4 +1,4 @@
-# True Colors by Kat — truecolors.lu
+# True Colors by Kat — truecolorsbykat.lu
 
 Website and booking system for Katerina, Color Analyst in Luxembourg (Instagram: @truecolorsbykat).
 

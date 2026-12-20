@@ -10,8 +10,8 @@ create table if not exists settings (
   id int primary key default 1 check (id = 1),
   business_name text not null default 'True Colors by Kat',
   owner_name text not null default 'Katerina',
-  address text not null default '',
-  email text not null default 'contact@truecolors.lu',
+  address text not null default 'Kehlen, Luxembourg',
+  email text not null default 'contact@truecolorsbykat.lu',
   phone text not null default '',
   vat_number text not null default '',          -- e.g. LU12345678, empty if not VAT-registered
   business_permit text not null default '',     -- autorisation d'établissement number
@@ -177,14 +177,10 @@ on conflict (id) do nothing;
 -- Starter content, to edit from the admin area
 insert into services (name_fr, name_en, description_fr, description_en, duration_minutes, price_cents, sort_order)
 select * from (values
-  ('Analyse couleur complète', 'Full colour analysis',
-   'Découvrez votre saison et votre palette personnelle grâce à un drapage professionnel, avec votre nuancier offert.',
-   'Discover your season and personal palette through professional draping, with your colour swatch included.',
-   150, 19000, 1),
-  ('Séance maquillage couleurs', 'Colour make-up session',
-   'Les teintes de maquillage qui illuminent votre visage, testées ensemble.',
-   'The make-up shades that light up your face, tried together.',
-   60, 8000, 2)
+  ('Analyse couleur en personne', 'In-person colour analysis',
+   'Séance de deux heures à Kehlen. L''analyse couleur consiste à découvrir les couleurs qui s''accordent naturellement avec votre carnation, vos yeux et vos cheveux. Grâce à un drapage professionnel, nous trouvons votre palette parmi 35 palettes.',
+   'A two-hour session in Kehlen. Colour analysis is the process of discovering which colours naturally complement your unique features, including your skin tone, eye colour and hair. Through professional draping, we find your palette among 35 palettes.',
+   120, 12500, 1)
 ) as v
 where not exists (select 1 from services);
 

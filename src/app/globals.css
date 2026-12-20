@@ -1,12 +1,12 @@
 :root {
-  --cream: #faf6f1;
+  --cream: #f7efeb;
   --paper: #ffffff;
-  --ink: #2e2330;
-  --muted: #6f6370;
-  --line: #e7ddd3;
-  --plum: #6b3a5b;
-  --plum-dark: #4f2944;
-  --rose: #e9c8c0;
+  --ink: #18263f;
+  --muted: #66697a;
+  --line: #e6d9d2;
+  --plum: #24365e;
+  --plum-dark: #18263f;
+  --rose: #edcac6;
   --sage: #b9c5a7;
   --gold: #d4a85a;
   --danger: #a33b3b;
@@ -55,12 +55,12 @@ p { margin: 0 0 1em; }
 .btn:hover { background: var(--plum-dark); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn.ghost { background: transparent; color: var(--plum); }
-.btn.ghost:hover { background: rgba(107, 58, 91, 0.07); }
+.btn.ghost:hover { background: rgba(36, 54, 94, 0.07); }
 .btn.small { padding: 7px 14px; font-size: 0.9rem; }
 .btn.danger { background: var(--danger); border-color: var(--danger); }
 
 /* Header */
-.header { position: sticky; top: 0; z-index: 10; background: rgba(250, 246, 241, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header { position: sticky; top: 0; z-index: 10; background: rgba(247, 239, 235, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 1.45rem; }
 .brand img { height: 44px; width: auto; }
@@ -81,7 +81,7 @@ p { margin: 0 0 1em; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34em; }
 .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.palette-art { aspect-ratio: 1; border-radius: 50%; position: relative; overflow: hidden; box-shadow: 0 30px 60px rgba(79, 41, 68, 0.15); }
+.palette-art { aspect-ratio: 1; border-radius: 50%; position: relative; overflow: hidden; box-shadow: 0 30px 60px rgba(24, 38, 63, 0.12); }
 .palette-art span { position: absolute; inset: 0; }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .palette-art { max-width: 320px; margin: 0 auto; } }
 
@@ -116,7 +116,7 @@ label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;
 input, select, textarea {
   width: 100%; font: inherit; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink);
 }
-input:focus, select:focus, textarea:focus { outline: 2px solid rgba(107, 58, 91, 0.35); border-color: var(--plum); }
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(36, 54, 94, 0.35); border-color: var(--plum); }
 input[type="checkbox"] { width: auto; }
 textarea { min-height: 110px; resize: vertical; }
 .field { margin-bottom: 16px; }
@@ -147,7 +147,7 @@ textarea { min-height: 110px; resize: vertical; }
 /* Admin */
 .admin { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
 .admin-side { background: var(--plum-dark); color: #fff; padding: 24px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.admin-side a { display: block; color: #f3e6ee; text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+.admin-side a { display: block; color: #e9ecf3; text-decoration: none; padding: 9px 12px; border-radius: 8px; }
 .admin-side a:hover { background: rgba(255, 255, 255, 0.1); }
 .admin-side .brand-mini { font-family: var(--serif); font-size: 1.3rem; padding: 0 12px 18px; }
 .admin-main { padding: 32px clamp(16px, 4vw, 48px); max-width: 1200px; }
@@ -190,3 +190,7 @@ tr:last-child td { border-bottom: 0; }
 
 .nav a.btn, .nav a.btn:hover { color: #fff; }
 .points { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+.brand img { height: 48px; width: auto; }
+.palette-art img { width: 100%; height: 100%; object-fit: cover; }
+.credential { display: inline-block; margin-top: 8px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; background: var(--paper); }

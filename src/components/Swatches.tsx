@@ -1,5 +1,6 @@
 // The seasonal colour strip used as the brand's visual signature.
-export const SEASON_COLORS = ["#f2c6b4", "#e8a5a0", "#c96f6a", "#8f3f53", "#6b3a5b", "#4b4f7a", "#5f8a8b", "#9bb08a", "#d4a85a", "#b9774a"];
+// The watercolour shades of the logo
+export const SEASON_COLORS = ["#e3b5b0", "#e9d5c2", "#9c9a8a", "#6b7589", "#cfb4c2", "#c3b0a4"];
 
 export default function Swatches() {
   return (
