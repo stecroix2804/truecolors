@@ -13,7 +13,8 @@ export default function InvoiceView({ invoice, client, settings, lang }: { invoi
       <div className="invoice">
         <div className="head">
           <div>
-            <div style={{ fontFamily: "var(--serif)", fontSize: "1.8rem" }}>{settings.business_name}</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt={settings.business_name} style={{ width: 200, height: "auto", display: "block", marginBottom: 12 }} />
             <div>{settings.owner_name}</div>
             <div style={{ whiteSpace: "pre-line" }}>{settings.address}</div>
             <div>{settings.email}{settings.phone && ` · ${settings.phone}`}</div>
