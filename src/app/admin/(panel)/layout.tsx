@@ -24,7 +24,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside className="admin-side">
         <div className="brand-mini">True Colors</div>
         {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
-        <a href="/fr" target="_blank">Voir le site ↗</a>
+        <a href="/en" target="_blank">Voir le site ↗</a>
         <form action={logout}><button className="btn ghost small" style={{ color: "#fff", borderColor: "rgba(255,255,255,.4)", marginTop: 12 }}>Déconnexion</button></form>
       </aside>
       <div className="admin-main">

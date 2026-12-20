@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: fr
       ? "Analyse couleur personnalisée au Luxembourg avec Katerina : découvrez votre saison et votre palette."
       : "Personal colour analysis in Luxembourg with Katerina: discover your season and your palette.",
-    alternates: { languages: { fr: "/fr", en: "/en" } },
+    alternates: { languages: { en: "/en", fr: "/fr", "x-default": "/en" } },
     openGraph: { siteName: "True Colors by Kat", locale: fr ? "fr_LU" : "en_GB", type: "website", images: ["/logo-square.jpg"] },
     icons: { icon: "/icon-192.png", apple: "/icon-180.png" },
   };
