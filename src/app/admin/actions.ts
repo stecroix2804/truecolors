@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { cancelBooking } from "@/lib/bookings";
 import { getSettings } from "@/lib/data";
 import { sendEmail } from "@/lib/email";
+import { requestReview } from "@/lib/reviews";
 import { vatIncluded } from "@/lib/money";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -43,7 +44,10 @@ export async function cancelBookingAction(form: FormData) {
 
 export async function completeBookingAction(form: FormData) {
   await requireAdmin();
-  fail((await db().from("bookings").update({ status: "completed" }).eq("id", s(form, "id")).eq("status", "confirmed")).error);
+  const { data, error } = await db().from("bookings").update({ status: "completed" })
+    .eq("id", s(form, "id")).eq("status", "confirmed").select("id");
+  fail(error);
+  if (data?.length) await requestReview(data[0].id);
   revalidatePath("/admin", "layout");
 }
 
@@ -150,37 +154,22 @@ export async function saveService(form: FormData) {
 
 // ---- Availability ----
 
-export async function addOpeningHours(form: FormData) {
+export async function addSlots(form: FormData) {
   await requireAdmin();
-  fail((await db().from("opening_hours").insert({
-    weekday: parseInt(s(form, "weekday")), start_time: s(form, "start_time"), end_time: s(form, "end_time"),
-  })).error);
+  // A Luxembourg date and one or more times (e.g. 10:00 and 14:30) → one offered time each
+  const { luxToDate, timeToMinutes } = await import("@/lib/time");
+  const date = s(form, "date");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Choose a date.");
+  const times = form.getAll("time").map((v) => String(v).trim()).filter((v) => /^\d{2}:\d{2}$/.test(v));
+  if (!times.length) throw new Error("Choose at least one time.");
+  const rows = [...new Set(times)].map((t) => ({ starts_at: luxToDate(date, timeToMinutes(t)).toISOString() }));
+  fail((await db().from("available_slots").upsert(rows, { onConflict: "starts_at", ignoreDuplicates: true })).error);
   revalidatePath("/admin/availability");
 }
 
-export async function deleteOpeningHours(form: FormData) {
+export async function deleteSlot(form: FormData) {
   await requireAdmin();
-  fail((await db().from("opening_hours").delete().eq("id", s(form, "id"))).error);
-  revalidatePath("/admin/availability");
-}
-
-export async function addTimeOff(form: FormData) {
-  await requireAdmin();
-  // Dates are Luxembourg days; the whole days from start to end are blocked
-  const { luxToDate, addDays } = await import("@/lib/time");
-  const start = s(form, "start");
-  const end = s(form, "end") || start;
-  fail((await db().from("time_off").insert({
-    starts_at: luxToDate(start, 0).toISOString(),
-    ends_at: luxToDate(addDays(end, 1), 0).toISOString(),
-    reason: s(form, "reason"),
-  })).error);
-  revalidatePath("/admin/availability");
-}
-
-export async function deleteTimeOff(form: FormData) {
-  await requireAdmin();
-  fail((await db().from("time_off").delete().eq("id", s(form, "id"))).error);
+  fail((await db().from("available_slots").delete().eq("id", s(form, "id"))).error);
   revalidatePath("/admin/availability");
 }
 
@@ -256,4 +245,16 @@ export async function sendTestEmail(): Promise<{ ok: boolean; message: string }>
   const error = await sendEmail(settings.email, "Test email from your website",
     "<p>Hello Katerina,</p><p>This is a test: booking confirmations will be sent the same way.</p>");
   return error ? { ok: false, message: error } : { ok: true, message: `Sent to ${settings.email}. Check the inbox (and Spam).` };
+}
+
+// ---- Reviews ----
+
+export async function toggleReviewPublished(form: FormData) {
+  await requireAdmin();
+  const { data: r } = await db().from("reviews").select("published,consent_publish").eq("id", s(form, "id")).single();
+  if (!r) return;
+  if (!r.published && !r.consent_publish) throw new Error("This client did not agree to show the review on the website.");
+  fail((await db().from("reviews").update({ published: !r.published }).eq("id", s(form, "id"))).error);
+  revalidatePath("/admin/reviews");
+  refreshSite();
 }

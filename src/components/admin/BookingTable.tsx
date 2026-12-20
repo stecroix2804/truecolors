@@ -34,7 +34,7 @@ export default function BookingTable({ rows, showActions = true }: { rows: Booki
               {showActions && (
                 <td style={{ whiteSpace: "nowrap" }}>
                   {b.status === "confirmed" && new Date(b.starts_at) < new Date() && (
-                    <form action={completeBookingAction} className="inline-form"><input type="hidden" name="id" value={b.id} /><button className="btn ghost small">Mark completed</button></form>
+                    <form action={completeBookingAction} className="inline-form"><input type="hidden" name="id" value={b.id} /><button className="btn ghost small">Session done · ask for a review</button></form>
                   )}
                   {b.status === "confirmed" && (
                     <details style={{ display: "inline-block", marginLeft: 6 }}>

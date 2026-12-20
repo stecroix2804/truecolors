@@ -10,6 +10,7 @@ const links = [
   ["/admin/bookings", "Appointments"],
   ["/admin/clients", "Clients"],
   ["/admin/invoices", "Invoices"],
+  ["/admin/reviews", "Reviews"],
   ["/admin/codes", "Discount codes"],
   ["/admin/posts", "News"],
   ["/admin/services", "Services"],

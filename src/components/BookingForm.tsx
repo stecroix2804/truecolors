@@ -31,7 +31,7 @@ export default function BookingForm({ lang, services, initialServiceId }: { lang
   const [error, setError] = useState("");
 
   const service = services.find((s) => s.id === serviceId) || null;
-  // Skips empty weeks automatically when a service is first chosen (up to 8 weeks ahead)
+  // Skips empty weeks automatically when a service is first chosen (up to 13 weeks ahead)
   const autoSkips = useRef(0);
 
   useEffect(() => {
@@ -44,12 +44,12 @@ export default function BookingForm({ lang, services, initialServiceId }: { lang
         if (cancelled) return;
         setSlots(data);
         const firstFree = Object.keys(data).find((k) => Array.isArray(data[k]) && data[k].length);
-        if (!firstFree && autoSkips.current < 8) {
+        if (!firstFree && autoSkips.current < 13) {
           autoSkips.current += 1;
           setWeekStart((w) => addDays(w, 7));
           return;
         }
-        autoSkips.current = 8;
+        autoSkips.current = 13;
         setDay((cur) => (cur && data[cur]?.length ? cur : firstFree || null));
       })
       .catch(() => !cancelled && setSlots({}));

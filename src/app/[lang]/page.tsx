@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLang, pick, t } from "@/lib/i18n";
-import { getActiveServices, getPublishedPosts } from "@/lib/data";
+import { getActiveServices, getPublishedPosts, getPublishedReviews } from "@/lib/data";
 import { dbConfigured } from "@/lib/db";
 import { euros } from "@/lib/money";
 import PostCard from "@/components/PostCard";
@@ -12,9 +12,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = t(lang);
-  const [services, posts] = dbConfigured()
-    ? await Promise.all([getActiveServices().catch(() => []), getPublishedPosts(3).catch(() => [])])
-    : [[], []];
+  const [services, posts, reviews] = dbConfigured()
+    ? await Promise.all([getActiveServices().catch(() => []), getPublishedPosts(3).catch(() => []), getPublishedReviews(6).catch(() => [])])
+    : [[], [], []];
 
   return (
     <>
@@ -69,6 +69,23 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <a href="https://instagram.com/truecolorsbykat" target="_blank" rel="noopener">@truecolorsbykat</a>
         </div>
       </section>
+
+      {reviews.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <h2 className="center">{d.review.homeTitle}</h2>
+            <div className="grid three" style={{ marginTop: 32 }}>
+              {reviews.map((r) => (
+                <div className="card" key={r.id}>
+                  <div className="stars-static" style={{ fontSize: "1.2rem" }}>{"★".repeat(r.rating)}</div>
+                  {r.comment && <p style={{ fontStyle: "italic" }}>“{r.comment}”</p>}
+                  <div className="muted">— {r.name}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {posts.length > 0 && (
         <section className="section">

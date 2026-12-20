@@ -6,8 +6,9 @@ import BookingTable, { BOOKING_SELECT, type BookingRow } from "@/components/admi
 export default async function Dashboard() {
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
-  const [upcoming, monthInvoices, clients] = await Promise.all([
+  const [upcoming, toConfirm, monthInvoices, clients] = await Promise.all([
     db().from("bookings").select(BOOKING_SELECT).eq("status", "confirmed").gte("starts_at", now.toISOString()).order("starts_at").limit(10),
+    db().from("bookings").select(BOOKING_SELECT).eq("status", "confirmed").lt("starts_at", now.toISOString()).order("starts_at").limit(20),
     db().from("invoices").select("total_cents").gte("issued_at", monthStart).eq("paid", true),
     db().from("clients").select("id", { count: "exact", head: true }),
   ]);
@@ -20,6 +21,14 @@ export default async function Dashboard() {
         <div className="stat"><div className="muted">Received this month</div><div className="n">{euros(revenue, "en")}</div></div>
         <div className="stat"><div className="muted">Clients</div><div className="n">{clients.count ?? 0}</div></div>
       </div>
+      {(toConfirm.data?.length ?? 0) > 0 && (
+        <>
+          <h2>Sessions to confirm</h2>
+          <p className="muted">Once the client has left, click “Session done · ask for a review”: she receives an email to rate her session.</p>
+          <BookingTable rows={(toConfirm.data ?? []) as BookingRow[]} />
+          <div style={{ height: 32 }} />
+        </>
+      )}
       <div className="toolbar"><h2 style={{ margin: 0 }}>Next appointments</h2><Link href="/admin/bookings">See all →</Link></div>
       <BookingTable rows={(upcoming.data ?? []) as BookingRow[]} />
     </>

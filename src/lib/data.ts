@@ -39,3 +39,17 @@ export async function evaluateDiscount(rawCode: string, priceCents: number): Pro
   const discount = dc.kind === "percent" ? Math.round((priceCents * Math.min(dc.value, 100)) / 100) : dc.value;
   return { code, discountCents: Math.min(discount, priceCents) };
 }
+
+/** Reviews Katerina chose to show on the website (clients agreed), newest first. */
+export async function getPublishedReviews(limit = 6) {
+  const { data, error } = await db().from("reviews")
+    .select("id,rating,comment,clients(first_name,last_name)")
+    .eq("published", true).eq("consent_publish", true).not("submitted_at", "is", null)
+    .order("submitted_at", { ascending: false }).limit(limit);
+  if (error) throw error;
+  return (data ?? []).map((r) => {
+    const c = r.clients as unknown as { first_name: string; last_name: string } | null;
+    return { id: r.id as string, rating: r.rating as number, comment: r.comment as string,
+      name: c ? `${c.first_name} ${c.last_name ? c.last_name[0] + "." : ""}`.trim() : "" };
+  });
+}

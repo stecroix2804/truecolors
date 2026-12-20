@@ -4,6 +4,7 @@ import "../globals.css";
 import { serif, sans } from "../fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Analytics } from "@vercel/analytics/next";
 import { isLang, LANGS } from "@/lib/i18n";
 import { getSettings } from "@/lib/data";
 import { dbConfigured, siteUrl } from "@/lib/db";
@@ -37,6 +38,7 @@ export default async function LangLayout({ children, params }: { children: React
         <Header lang={lang} />
         <main>{children}</main>
         <Footer lang={lang} settings={settings} />
+        <Analytics />
       </body>
     </html>
   );

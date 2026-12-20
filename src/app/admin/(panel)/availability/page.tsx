@@ -1,54 +1,59 @@
 import { db } from "@/lib/db";
-import { formatDate } from "@/lib/time";
-import { addOpeningHours, addTimeOff, deleteOpeningHours, deleteTimeOff } from "../../actions";
-
-const DAYS = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+import { formatDate, formatTime, luxDateString } from "@/lib/time";
+import { addSlots, deleteSlot } from "../../actions";
 
 export default async function Availability() {
-  const [{ data: hours }, { data: off }] = await Promise.all([
-    db().from("opening_hours").select("*").order("weekday").order("start_time"),
-    db().from("time_off").select("*").gte("ends_at", new Date().toISOString()).order("starts_at"),
+  const nowIso = new Date().toISOString();
+  const [{ data: slots }, { data: bookings }] = await Promise.all([
+    db().from("available_slots").select("id,starts_at").gte("starts_at", nowIso).order("starts_at"),
+    db().from("bookings").select("starts_at,ends_at,status,clients(first_name,last_name)")
+      .gte("ends_at", nowIso).in("status", ["pending", "confirmed", "completed"]),
   ]);
+
+  // Group the offered times by day, and show who booked each one.
+  const byDay = new Map<string, { id: string; starts_at: string; bookedBy: string | null }[]>();
+  for (const sl of slots ?? []) {
+    const t = new Date(sl.starts_at).getTime();
+    const b = (bookings ?? []).find((x) => new Date(x.starts_at).getTime() <= t && t < new Date(x.ends_at).getTime());
+    const c = b?.clients as unknown as { first_name: string; last_name: string } | null;
+    const bookedBy = b ? (c ? `${c.first_name} ${c.last_name}` : "Booked") + (b.status === "pending" ? " (paying…)" : "") : null;
+    const day = luxDateString(new Date(sl.starts_at));
+    byDay.set(day, [...(byDay.get(day) ?? []), { ...sl, bookedBy }]);
+  }
+
   return (
     <>
       <h1>Availability</h1>
-      <h2>Weekly opening hours</h2>
-      <p className="muted">Clients can only book within these hours. For a lunch break, add two time ranges on the same day (e.g. 9:00–12:00 and 13:30–18:00).</p>
-      <div className="table-wrap" style={{ marginBottom: 16 }}>
-        <table><tbody>
-          {(hours ?? []).map((h) => (
-            <tr key={h.id}>
-              <td>{DAYS[h.weekday]}</td><td>{h.start_time.slice(0, 5)} – {h.end_time.slice(0, 5)}</td>
-              <td><form action={deleteOpeningHours}><input type="hidden" name="id" value={h.id} /><button className="btn ghost small">Delete</button></form></td>
-            </tr>
-          ))}
-        </tbody></table>
-      </div>
-      <form action={addOpeningHours} className="card" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end", marginBottom: 40 }}>
-        <div><label>Day</label><select name="weekday">{DAYS.slice(1).map((d, i) => <option key={d} value={i + 1}>{d}</option>)}</select></div>
-        <div><label>From</label><input name="start_time" type="time" required defaultValue="10:00" /></div>
-        <div><label>To</label><input name="end_time" type="time" required defaultValue="18:00" /></div>
+      <p className="muted">Add the exact days and times when clients can book a session. Only these times are offered on the website. Once a time is booked, it disappears from the website.</p>
+
+      <form action={addSlots} className="card" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end", marginBottom: 32 }}>
+        <div><label>Day</label><input name="date" type="date" required /></div>
+        <div><label>Time</label><input name="time" type="time" required defaultValue="10:00" /></div>
+        <div><label>Another time (optional)</label><input name="time" type="time" /></div>
+        <div><label>Another time (optional)</label><input name="time" type="time" /></div>
         <button className="btn">Add</button>
       </form>
 
-      <h2>Holidays and time off</h2>
-      <div className="table-wrap" style={{ marginBottom: 16 }}>
-        <table><tbody>
-          {(off ?? []).length === 0 && <tr><td className="muted">No time off planned.</td></tr>}
-          {(off ?? []).map((o) => (
-            <tr key={o.id}>
-              <td>From {formatDate(o.starts_at, "en")} to {formatDate(new Date(new Date(o.ends_at).getTime() - 1).toISOString(), "en")}</td><td>{o.reason}</td>
-              <td><form action={deleteTimeOff}><input type="hidden" name="id" value={o.id} /><button className="btn ghost small">Delete</button></form></td>
-            </tr>
-          ))}
-        </tbody></table>
-      </div>
-      <form action={addTimeOff} className="card" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
-        <div><label>From</label><input name="start" type="date" required /></div>
-        <div><label>To (included)</label><input name="end" type="date" /></div>
-        <div style={{ flex: 1, minWidth: 180 }}><label>Reason (private)</label><input name="reason" placeholder="Holiday" /></div>
-        <button className="btn">Block these days</button>
-      </form>
+      <h2>Upcoming times</h2>
+      {byDay.size === 0 && <p className="muted">No times added yet: clients cannot book for now.</p>}
+      {[...byDay.entries()].map(([day, list]) => (
+        <div key={day} className="card" style={{ marginBottom: 12 }}>
+          <strong>{formatDate(list[0].starts_at, "en")}</strong>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
+            {list.map((sl) => (
+              <div key={sl.id} style={{ display: "flex", alignItems: "center", gap: 8, border: "1px solid var(--line)", borderRadius: 999, padding: "4px 6px 4px 14px" }}>
+                <span>{formatTime(sl.starts_at, "en")}</span>
+                {sl.bookedBy
+                  ? <span className="badge confirmed">{sl.bookedBy}</span>
+                  : <span className="badge">Free</span>}
+                {!sl.bookedBy && (
+                  <form action={deleteSlot}><input type="hidden" name="id" value={sl.id} /><button className="btn ghost small" title="Remove this time">✕</button></form>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </>
   );
 }

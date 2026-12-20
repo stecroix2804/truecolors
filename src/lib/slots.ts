@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { getSettings } from "./data";
-import { isoWeekday, luxDateString, luxToDate, timeToMinutes } from "./time";
+import { luxDateString, luxToDate } from "./time";
 
 // A pending booking (client sent to the payment page) holds its slot for this long.
 export const PENDING_HOLD_MINUTES = 30;
@@ -30,7 +30,10 @@ async function busyIntervals(from: Date, to: Date, ignoreBookingId?: string): Pr
   ].map((r) => ({ start: new Date(r.starts_at).getTime(), end: new Date(r.ends_at).getTime() }));
 }
 
-/** Free start times (ISO strings) on a Luxembourg date for a service of the given length. */
+/**
+ * Free start times (ISO strings) on a Luxembourg date: the times Katerina added in
+ * Availability, minus those already booked (or overlapping a booking), too soon or too far ahead.
+ */
 export async function freeSlots(date: string, durationMinutes: number): Promise<string[]> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return [];
   const settings = await getSettings();
@@ -39,28 +42,23 @@ export async function freeSlots(date: string, durationMinutes: number): Promise<
   const lastDate = luxDateString(new Date(now + settings.max_days_ahead * 86400000));
   if (date > lastDate) return [];
 
-  const { data: hours, error } = await db().from("opening_hours").select("start_time,end_time").eq("weekday", isoWeekday(date));
-  if (error) throw error;
-  if (!hours?.length) return [];
-
   const dayStart = luxToDate(date, 0);
   const dayEnd = luxToDate(date, 24 * 60);
-  const busy = await busyIntervals(dayStart, dayEnd);
-  const step = Math.max(5, settings.slot_step_minutes);
+  const { data: offered, error } = await db().from("available_slots").select("starts_at")
+    .gte("starts_at", dayStart.toISOString()).lt("starts_at", dayEnd.toISOString()).order("starts_at");
+  if (error) throw error;
+  if (!offered?.length) return [];
 
+  const busy = await busyIntervals(dayStart, new Date(dayEnd.getTime() + durationMinutes * 60000));
   const result: string[] = [];
-  for (const h of hours) {
-    const open = timeToMinutes(h.start_time);
-    const close = timeToMinutes(h.end_time);
-    for (let m = open; m + durationMinutes <= close; m += step) {
-      const start = luxToDate(date, m);
-      const slot = { start: start.getTime(), end: start.getTime() + durationMinutes * 60000 };
-      if (slot.start < earliest) continue;
-      if (busy.some((b) => overlaps(b, slot))) continue;
-      result.push(start.toISOString());
-    }
+  for (const o of offered) {
+    const start = new Date(o.starts_at);
+    const slot = { start: start.getTime(), end: start.getTime() + durationMinutes * 60000 };
+    if (slot.start < earliest) continue;
+    if (busy.some((b) => overlaps(b, slot))) continue;
+    result.push(start.toISOString());
   }
-  return [...new Set(result)].sort();
+  return result;
 }
 
 /** True if this exact start time is still offered. */
