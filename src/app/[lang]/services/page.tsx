@@ -1,4 +1,6 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { faqJsonLd, pageMeta, SEO } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { isLang, pick, t } from "@/lib/i18n";
 import { getActiveServices } from "@/lib/data";
@@ -9,7 +11,8 @@ export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return { title: lang === "fr" ? "Prestations" : "Services" };
+  if (!isLang(lang)) return {};
+  return pageMeta(lang, "/services", SEO[lang].servicesTitle, SEO[lang].servicesDesc);
 }
 
 export default async function ServicesPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -20,7 +23,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
   return (
     <section className="section">
       <div className="container">
-        <h1 className="center">{d.services.title}</h1>
+        <h1 className="center">{lang === "fr" ? "Analyse couleur au Luxembourg" : "Colour analysis in Luxembourg"}</h1>
         <div className="grid two" style={{ marginTop: 40 }}>
           {services.map((s) => (
             <div className="card service-card" key={s.id}>
@@ -31,6 +34,17 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
             </div>
           ))}
         </div>
+
+        <div className="narrow" style={{ marginTop: 72 }}>
+          <h2 className="center">{d.faq.title}</h2>
+          {d.faq.items.map((f) => (
+            <details key={f.q} className="faq">
+              <summary>{f.q}</summary>
+              <p className="muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <JsonLd data={faqJsonLd(d.faq.items)} />
       </div>
     </section>
   );

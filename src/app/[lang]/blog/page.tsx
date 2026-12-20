@@ -1,3 +1,4 @@
+import { pageMeta, SEO } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { isLang, t } from "@/lib/i18n";
 import { getPublishedPosts } from "@/lib/data";
@@ -8,7 +9,8 @@ export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return { title: lang === "fr" ? "Actualités" : "News" };
+  if (!isLang(lang)) return {};
+  return pageMeta(lang, "/blog", SEO[lang].blogTitle, SEO[lang].blogDesc);
 }
 
 export default async function BlogPage({ params }: { params: Promise<{ lang: string }> }) {

@@ -5,6 +5,15 @@ import { getActiveServices, getPublishedPosts, getPublishedReviews } from "@/lib
 import { dbConfigured } from "@/lib/db";
 import { euros } from "@/lib/money";
 import PostCard from "@/components/PostCard";
+import JsonLd from "@/components/JsonLd";
+import { getSettings } from "@/lib/data";
+import { businessJsonLd, pageMeta, SEO } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  return { ...pageMeta(lang, "", undefined, SEO[lang].homeDesc), title: { absolute: SEO[lang].homeTitle } };
+}
 
 export const revalidate = 300;
 
@@ -12,17 +21,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = t(lang);
-  const [services, posts, reviews] = dbConfigured()
-    ? await Promise.all([getActiveServices().catch(() => []), getPublishedPosts(3).catch(() => []), getPublishedReviews(6).catch(() => [])])
-    : [[], [], []];
+  const [services, posts, reviews, settings] = dbConfigured()
+    ? await Promise.all([getActiveServices().catch(() => []), getPublishedPosts(3).catch(() => []), getPublishedReviews(6).catch(() => []), getSettings().catch(() => null)])
+    : [[], [], [], null];
 
   return (
     <>
+      <JsonLd data={businessJsonLd(settings, services, lang)} />
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <div className="kicker">{d.hero.kicker}</div>
-            <h1>{d.hero.title}</h1>
+            <h1 className="kicker">{d.hero.kicker}</h1>
+            <p className="hero-title">{d.hero.title}</p>
             <p className="lead">{d.hero.text}</p>
             <div className="actions">
               <Link className="btn" href={`/${lang}/book`}>{d.hero.cta}</Link>

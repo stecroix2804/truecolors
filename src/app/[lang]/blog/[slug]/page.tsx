@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLang, pick, t } from "@/lib/i18n";
@@ -15,7 +16,10 @@ export async function generateMetadata({ params }: Props) {
   if (!isLang(lang) || !dbConfigured()) return {};
   const post = await getPublishedPost(slug).catch(() => null);
   if (!post) return {};
-  return { title: pick(post, "title", lang), openGraph: { images: post.cover_url ? [post.cover_url] : [] } };
+  const text = pick(post, "body", lang).replace(/\s+/g, " ").trim();
+  const desc = text.length > 155 ? text.slice(0, 152).replace(/\s\S*$/, "") + "…" : text;
+  const meta = pageMeta(lang, `/blog/${post.slug}`, pick(post, "title", lang), desc);
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", images: post.cover_url ? [post.cover_url] : [] } };
 }
 
 export default async function PostPage({ params }: Props) {

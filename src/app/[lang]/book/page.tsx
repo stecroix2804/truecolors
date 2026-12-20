@@ -1,3 +1,4 @@
+import { pageMeta, SEO } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { isLang, pick, t } from "@/lib/i18n";
 import { getActiveServices } from "@/lib/data";
@@ -8,7 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return { title: lang === "fr" ? "Réserver" : "Book" };
+  if (!isLang(lang)) return {};
+  return pageMeta(lang, "/book", SEO[lang].bookTitle, SEO[lang].bookDesc);
 }
 
 export default async function BookPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ service?: string }> }) {

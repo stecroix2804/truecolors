@@ -217,3 +217,10 @@ tr:last-child td { border-bottom: 0; }
 .daychart .col:first-child:hover::after { left: 0; transform: none; }
 .daychart .col:last-child:hover::after { left: auto; right: 0; transform: none; }
 .daychart .axis { display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 6px; }
+
+/* SEO-friendly hero: small h1 with the keywords, large title below */
+h1.kicker { font-family: var(--sans); font-size: 0.78rem; line-height: 1.5; margin: 0 0 0.8em; }
+.hero-title { font-family: var(--serif); font-weight: 500; line-height: 1.15; font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 0.5em; color: var(--ink); }
+.faq { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.faq p { margin: 10px 0 0; }

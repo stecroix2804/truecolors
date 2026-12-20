@@ -4,7 +4,10 @@ import { getSettings } from "@/lib/data";
 import { dbConfigured } from "@/lib/db";
 
 export const revalidate = 300;
-export const metadata = { title: "Confidentialité / Privacy" };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return { title: "Confidentialité / Privacy", alternates: { canonical: `/${lang}/privacy`, languages: { en: "/en/privacy", fr: "/fr/privacy" } } };
+}
 
 export default async function PrivacyPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

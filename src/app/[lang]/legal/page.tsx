@@ -4,7 +4,10 @@ import { getSettings } from "@/lib/data";
 import { dbConfigured } from "@/lib/db";
 
 export const revalidate = 300;
-export const metadata = { title: "Mentions légales / Legal notice" };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return { title: "Mentions légales / Legal notice", alternates: { canonical: `/${lang}/legal`, languages: { en: "/en/legal", fr: "/fr/legal" } } };
+}
 
 export default async function LegalPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

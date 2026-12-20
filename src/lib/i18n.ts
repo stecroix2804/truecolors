@@ -85,6 +85,17 @@ const fr = {
     emailText: "Merci d'être venue à votre séance d'analyse couleur. Votre avis compte beaucoup pour moi : pourriez-vous prendre une minute pour noter votre séance ?",
     emailButton: "Donner mon avis",
   },
+  faq: {
+    title: "Questions fréquentes",
+    items: [
+      { q: "Qu'est-ce que l'analyse couleur ?", a: "L'analyse couleur (ou colorimétrie) consiste à trouver les couleurs qui mettent le plus en valeur votre teint, vos yeux et vos cheveux. Des tissus de couleur sont placés près de votre visage, sous une lumière neutre, pour observer l'effet de chaque teinte." },
+      { q: "Comment se déroule une séance ?", a: "La séance a lieu en personne à Kehlen et dure environ deux heures. Katerina compare de nombreuses teintes sur vous, puis détermine votre palette parmi 35 palettes, une méthode plus fine que les 4 ou 12 saisons classiques." },
+      { q: "Où a lieu la séance ?", a: "À Kehlen, au Luxembourg, à quelques minutes de Luxembourg-Ville. L'adresse exacte figure dans l'e-mail de confirmation." },
+      { q: "Combien coûte une analyse couleur ?", a: "Le prix de chaque prestation est indiqué sur cette page. Le paiement se fait en ligne au moment de la réservation, et une facture vous est envoyée par e-mail." },
+      { q: "Comment réserver ?", a: "Choisissez une date et une heure libres sur la page Réserver, remplissez vos coordonnées et payez en ligne par carte. Vous recevez aussitôt une confirmation par e-mail." },
+      { q: "Pour qui est l'analyse couleur ?", a: "Pour toutes celles et ceux qui veulent un teint plus lumineux, acheter des vêtements et du maquillage qui leur vont vraiment, et une garde-robe plus simple à assortir." },
+    ],
+  },
   footer: { contact: "Contact", legal: "Mentions légales", privacy: "Confidentialité", rights: "Tous droits réservés." },
   invoice: { title: "Facture", number: "N°", date: "Date", to: "Facturé à", description: "Description", amount: "Montant", subtotal: "Prix", discount: "Réduction", total: "Total TTC", vat: "dont TVA", noVat: "TVA non applicable (régime de franchise)", paid: "Payée", print: "Imprimer / PDF" },
 };
@@ -160,6 +171,17 @@ const en: typeof fr = {
     emailSubject: "How was your session?",
     emailText: "Thank you for coming to your colour analysis session. Your feedback means a lot to me: could you take a minute to rate your session?",
     emailButton: "Leave a review",
+  },
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      { q: "What is colour analysis?", a: "Colour analysis (also called color analysis or seasonal colour analysis) finds the colours that flatter your skin, eyes and hair the most. Coloured fabrics are placed near your face, under neutral light, to see how each shade works on you." },
+      { q: "How does a session work?", a: "The session takes place in person in Kehlen and lasts about two hours. Katerina compares many shades on you, then finds your palette among 35 palettes, a finer method than the classic 4 or 12 seasons." },
+      { q: "Where does the session take place?", a: "In Kehlen, Luxembourg, a few minutes from Luxembourg City. The exact address is in your confirmation email." },
+      { q: "How much does a colour analysis cost?", a: "The price of each session is shown on this page. You pay online when booking, and an invoice is sent to you by email." },
+      { q: "How do I book?", a: "Choose a free date and time on the Book page, fill in your details and pay online by card. You receive a confirmation email straight away." },
+      { q: "Who is colour analysis for?", a: "For anyone who wants a brighter complexion, clothes and make-up that truly suit them, and a wardrobe that is easier to put together." },
+    ],
   },
   footer: { contact: "Contact", legal: "Legal notice", privacy: "Privacy", rights: "All rights reserved." },
   invoice: { title: "Invoice", number: "No.", date: "Date", to: "Billed to", description: "Description", amount: "Amount", subtotal: "Price", discount: "Discount", total: "Total incl. VAT", vat: "of which VAT", noVat: "VAT not applicable (small business exemption)", paid: "Paid", print: "Print / PDF" },
