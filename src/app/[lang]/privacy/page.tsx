@@ -26,7 +26,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
       <h3>Vos droits</h3>
       <p>Vous pouvez demander l'accès, la rectification ou l'effacement de vos données, ou vous opposer à leur traitement, en écrivant à {email}. Vous pouvez aussi saisir la Commission nationale pour la protection des données (CNPD, cnpd.public.lu).</p>
       <h3>Cookies</h3>
-      <p>Ce site n'utilise pas de cookies publicitaires. La fréquentation est mesurée avec Vercel Web Analytics, sans cookie et de façon anonyme (pages vues, pays, type d'appareil, site d'origine), sans identifier les visiteurs. Seuls les cookies nécessaires au paiement (Stripe) sont utilisés.</p>
+      <p>Ce site n'utilise pas de cookies publicitaires. La fréquentation est mesurée sans cookie et de façon anonyme (pages vues, pays et ville approximatifs, type d'appareil, site d'origine) avec Vercel Web Analytics et notre propre compteur ; l'adresse IP n'est pas conservée et les visiteurs ne sont pas identifiés. Seuls les cookies nécessaires au paiement (Stripe) sont utilisés.</p>
     </div></section>
   );
   return (
@@ -44,7 +44,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
       <h3>Your rights</h3>
       <p>You can ask to access, correct or delete your data, or object to its use, by writing to {email}. You can also contact the Luxembourg data protection authority (CNPD, cnpd.public.lu).</p>
       <h3>Cookies</h3>
-      <p>This site uses no advertising cookies. Visits are measured with Vercel Web Analytics, without cookies and anonymously (pages viewed, country, device type, referring site), without identifying visitors. Only cookies needed for payment (Stripe) are used.</p>
+      <p>This site uses no advertising cookies. Visits are measured without cookies and anonymously (pages viewed, approximate country and city, device type, referring site) with Vercel Web Analytics and our own counter; IP addresses are not stored and visitors are not identified. Only cookies needed for payment (Stripe) are used.</p>
     </div></section>
   );
 }

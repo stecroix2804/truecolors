@@ -11,6 +11,7 @@ const links = [
   ["/admin/clients", "Clients"],
   ["/admin/invoices", "Invoices"],
   ["/admin/reviews", "Reviews"],
+  ["/admin/stats", "Statistics"],
   ["/admin/codes", "Discount codes"],
   ["/admin/posts", "News"],
   ["/admin/services", "Services"],

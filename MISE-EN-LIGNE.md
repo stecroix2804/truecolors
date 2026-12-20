@@ -64,7 +64,7 @@ Ouvrir **https://truecolorsbykat.lu/admin** et se connecter avec le mot de passe
 3. **Availability** : ajouter un par un les jours et heures proposés (ex. samedi 26 décembre à 10:00). Seules ces heures sont réservables.
 4. **Codes promo** : créer les codes voulus.
 5. Après chaque séance : **Session done · ask for a review** (tableau de bord ou Appointments > Past). La cliente reçoit un e-mail pour noter la séance de 1 à 5 ; les avis sont dans **Reviews**.
-6. Statistiques de visite : dans Vercel, onglet **Analytics** > **Enable** (gratuit, sans cookie).
+6. Statistiques de visite : menu **Statistics** de l'admin (visiteurs par jour, provenance, pays, villes, appareils). Plus de détails dans Vercel, onglet **Analytics**.
 
 ## Sur iPhone et iPad
 En attendant l'application iOS : ouvrir `truecolorsbykat.lu/admin` dans Safari, puis **Partager > Sur l'écran d'accueil**. L'espace Katerina s'ouvre alors comme une application.

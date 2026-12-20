@@ -192,6 +192,20 @@ create table if not exists reviews (
 alter table available_slots enable row level security;
 alter table reviews enable row level security;
 
+-- Anonymous visit statistics (also in migrations/003)
+create table if not exists page_views (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  path text not null,
+  referrer text not null default '',
+  country text not null default '',
+  city text not null default '',
+  device text not null default '',
+  visitor text not null default ''
+);
+create index if not exists page_views_created_at on page_views (created_at);
+alter table page_views enable row level security;
+
 -- Public bucket for blog photos and videos
 insert into storage.buckets (id, name, public)
 values ('media', 'media', true)

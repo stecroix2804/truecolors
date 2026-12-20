@@ -200,3 +200,20 @@ tr:last-child td { border-bottom: 0; }
 .stars button { background: none; border: 0; padding: 0 2px; font-size: 2.4rem; line-height: 1; color: #d9cfcb; cursor: pointer; }
 .stars button.on { color: #c9a227; }
 .stars-static { color: #c9a227; letter-spacing: 2px; }
+
+/* Admin statistics */
+.ranked { width: 100%; border-collapse: collapse; }
+.ranked td { padding: 6px 0; border: 0; font-size: 0.92rem; }
+.ranked .label { width: 45%; padding-right: 12px; overflow-wrap: anywhere; }
+.ranked .bar span { display: block; height: 10px; min-width: 2px; background: var(--plum); border-radius: 0 4px 4px 0; }
+.ranked .num { width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.daychart { position: relative; padding-top: 18px; }
+.daychart .peak { position: absolute; top: 0; left: 0; font-size: 0.8rem; }
+.daychart .cols { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--line); }
+.daychart .col { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; cursor: default; }
+.daychart .col span { display: block; width: 100%; min-height: 1px; background: var(--plum); border-radius: 4px 4px 0 0; }
+.daychart .col:hover span { opacity: 0.75; }
+.daychart .col:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #18263f; color: #fff; font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; z-index: 2; pointer-events: none; }
+.daychart .col:first-child:hover::after { left: 0; transform: none; }
+.daychart .col:last-child:hover::after { left: auto; right: 0; transform: none; }
+.daychart .axis { display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 6px; }
