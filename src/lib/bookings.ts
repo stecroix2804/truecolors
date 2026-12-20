@@ -5,6 +5,7 @@ import { sendEmail, escapeHtml } from "./email";
 import { stripe } from "./stripe";
 import { vatIncluded, euros } from "./money";
 import { formatDateTime } from "./time";
+import { t } from "./i18n";
 import type { Booking, Client, Service } from "./types";
 
 /**
@@ -61,6 +62,8 @@ export async function confirmBooking(bookingId: string, paymentIntent: string | 
      <p><strong>${escapeHtml(serviceName)}</strong><br>${when}<br>${fr ? "Montant payé" : "Amount paid"} : ${euros(booking.total_cents, lang)}</p>
      ${settings.address ? `<p>${fr ? "Adresse" : "Address"} : ${escapeHtml(settings.address)}</p>` : ""}
      ${invoiceLink ? `<p><a href="${invoiceLink}">${fr ? "Voir ma facture" : "View my invoice"}</a></p>` : ""}
+     <p><strong>${t(lang).policy.prepTitle}</strong><br>${t(lang).policy.prep}</p>
+     <p><strong>${t(lang).policy.cancelTitle}</strong><br>${t(lang).policy.cancel}</p>
      <p>${fr ? "Pour toute question, répondez simplement à cet e-mail." : "Any questions? Just reply to this email."}</p>
      <p>Katerina – True Colors by Kat</p>`,
     settings.email);

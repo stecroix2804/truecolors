@@ -24,7 +24,7 @@ const fr = {
   },
   what: {
     title: "Qu'est-ce que l'analyse couleur ?",
-    text: "À l'aide de tissus de couleur placés près de votre visage, sous une lumière neutre, nous observons comment chaque teinte agit sur votre peau, vos yeux et vos cheveux. Le résultat : votre saison, et une palette de couleurs qui vous ressemble.",
+    text: "L'analyse couleur révèle les couleurs qui s'harmonisent naturellement avec votre peau, vos yeux et vos cheveux. En identifiant le sous-ton, la valeur et l'intensité de votre coloration, je détermine votre palette saisonnière et vos meilleures couleurs selon le système de l'International Image Institute.",
     points: ["Un teint plus lumineux", "Des achats plus sûrs", "Un maquillage qui vous va", "Une garde-robe qui s'accorde"],
   },
   about: {
@@ -85,13 +85,22 @@ const fr = {
     emailText: "Merci d'être venue à votre séance d'analyse couleur. Votre avis compte beaucoup pour moi : pourriez-vous prendre une minute pour noter votre séance ?",
     emailButton: "Donner mon avis",
   },
+  policy: {
+    prepTitle: "Pour bien préparer votre séance",
+    prep: "Merci de venir sans maquillage, y compris crème solaire teintée, crème hydratante et mascara. Si vos cheveux sont colorés, réservez au moins 2 semaines après la coloration.",
+    cancelTitle: "Annulation",
+    cancel: "En cas d'annulation moins de 24 h avant le rendez-vous, le montant total peut être retenu ; un seul report vers un prochain rendez-vous est alors accordé.",
+    accept: "J'ai lu la préparation et j'accepte la politique d'annulation.",
+  },
   faq: {
     title: "Questions fréquentes",
     items: [
-      { q: "Qu'est-ce que l'analyse couleur ?", a: "L'analyse couleur (ou colorimétrie) consiste à trouver les couleurs qui mettent le plus en valeur votre teint, vos yeux et vos cheveux. Des tissus de couleur sont placés près de votre visage, sous une lumière neutre, pour observer l'effet de chaque teinte." },
+      { q: "Qu'est-ce que l'analyse couleur ?", a: "L'analyse couleur (ou colorimétrie) consiste à découvrir les couleurs qui s'harmonisent naturellement avec vos traits uniques : la couleur de votre peau, de vos yeux et de vos cheveux. En identifiant le sous-ton, la valeur et l'intensité de votre coloration, Katerina détermine votre palette saisonnière et vos meilleures couleurs selon le système de l'International Image Institute." },
       { q: "Comment se déroule une séance ?", a: "La séance a lieu en personne à Kehlen et dure environ deux heures. Katerina compare de nombreuses teintes sur vous, puis détermine votre palette parmi 35 palettes, une méthode plus fine que les 4 ou 12 saisons classiques." },
       { q: "Où a lieu la séance ?", a: "À Kehlen, au Luxembourg, à quelques minutes de Luxembourg-Ville. L'adresse exacte figure dans l'e-mail de confirmation." },
-      { q: "Combien coûte une analyse couleur ?", a: "Le prix de chaque prestation est indiqué sur cette page. Le paiement se fait en ligne au moment de la réservation, et une facture vous est envoyée par e-mail." },
+      { q: "Combien coûte une analyse couleur ?", a: "La séance d'analyse couleur en personne (2 heures) coûte 125 €. Le paiement se fait en ligne au moment de la réservation, et une facture vous est envoyée par e-mail." },
+      { q: "Comment me préparer ?", a: "Merci de venir sans maquillage, y compris crème solaire teintée, crème hydratante et mascara. Si vos cheveux sont colorés, réservez au moins 2 semaines après la coloration." },
+      { q: "Et si je dois annuler ?", a: "En cas d'annulation moins de 24 h avant le rendez-vous, le montant total peut être retenu ; un seul report vers un prochain rendez-vous est alors accordé. Pour annuler ou déplacer votre séance, répondez simplement à votre e-mail de confirmation." },
       { q: "Comment réserver ?", a: "Choisissez une date et une heure libres sur la page Réserver, remplissez vos coordonnées et payez en ligne par carte. Vous recevez aussitôt une confirmation par e-mail." },
       { q: "Pour qui est l'analyse couleur ?", a: "Pour toutes celles et ceux qui veulent un teint plus lumineux, acheter des vêtements et du maquillage qui leur vont vraiment, et une garde-robe plus simple à assortir." },
     ],
@@ -111,7 +120,7 @@ const en: typeof fr = {
   },
   what: {
     title: "What is colour analysis?",
-    text: "With coloured fabrics placed near your face, under neutral light, we watch how each shade works with your skin, eyes and hair. The result: your season, and a colour palette that is truly yours.",
+    text: "Colour analysis reveals which colours naturally complement your skin tone, eye colour and hair colour. By identifying the undertone, value and intensity of your colouring, I find your seasonal palette and your best colours using the International Image Institute system.",
     points: ["A brighter complexion", "Smarter shopping", "Make-up that suits you", "A wardrobe that works together"],
   },
   about: {
@@ -172,13 +181,22 @@ const en: typeof fr = {
     emailText: "Thank you for coming to your colour analysis session. Your feedback means a lot to me: could you take a minute to rate your session?",
     emailButton: "Leave a review",
   },
+  policy: {
+    prepTitle: "How to prepare for your session",
+    prep: "Please come make-up free, including tinted sunscreen, moisturiser and mascara. If your hair is dyed, please book at least 2 weeks after the dye application.",
+    cancelTitle: "Cancellation",
+    cancel: "If you cancel less than 24 hours before the appointment, the total amount may be withheld; one rescheduling to a next appointment will be allowed.",
+    accept: "I have read the preparation advice and accept the cancellation policy.",
+  },
   faq: {
     title: "Frequently asked questions",
     items: [
-      { q: "What is colour analysis?", a: "Colour analysis (also called color analysis or seasonal colour analysis) finds the colours that flatter your skin, eyes and hair the most. Coloured fabrics are placed near your face, under neutral light, to see how each shade works on you." },
+      { q: "What is colour analysis?", a: "Colour analysis (also called color analysis or seasonal colour analysis) is the process of discovering which colours naturally complement your unique features, including your skin tone, eye colour and hair colour. By identifying the undertone, value and intensity of your colouring, Katerina finds your seasonal palette and your best colours using the International Image Institute system." },
       { q: "How does a session work?", a: "The session takes place in person in Kehlen and lasts about two hours. Katerina compares many shades on you, then finds your palette among 35 palettes, a finer method than the classic 4 or 12 seasons." },
       { q: "Where does the session take place?", a: "In Kehlen, Luxembourg, a few minutes from Luxembourg City. The exact address is in your confirmation email." },
-      { q: "How much does a colour analysis cost?", a: "The price of each session is shown on this page. You pay online when booking, and an invoice is sent to you by email." },
+      { q: "How much does a colour analysis cost?", a: "The in-person colour analysis session (2 hours) costs €125. You pay online when booking, and an invoice is sent to you by email." },
+      { q: "How should I prepare?", a: "Please come make-up free, including tinted sunscreen, moisturiser and mascara. If your hair is dyed, please book at least 2 weeks after the dye application." },
+      { q: "What if I need to cancel?", a: "If you cancel less than 24 hours before the appointment, the total amount may be withheld; one rescheduling to a next appointment will be allowed. To cancel or move your session, simply reply to your confirmation email." },
       { q: "How do I book?", a: "Choose a free date and time on the Book page, fill in your details and pay online by card. You receive a confirmation email straight away." },
       { q: "Who is colour analysis for?", a: "For anyone who wants a brighter complexion, clothes and make-up that truly suit them, and a wardrobe that is easier to put together." },
     ],

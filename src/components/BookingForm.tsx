@@ -17,6 +17,7 @@ function mondayOf(date: string): string {
 
 export default function BookingForm({ lang, services, initialServiceId }: { lang: Lang; services: ServiceOption[]; initialServiceId: string | null }) {
   const d = t(lang).booking;
+  const pol = t(lang).policy;
   const today = luxDateString(new Date());
   const [serviceId, setServiceId] = useState<string | null>(initialServiceId);
   const [weekStart, setWeekStart] = useState(mondayOf(today));
@@ -175,6 +176,16 @@ export default function BookingForm({ lang, services, initialServiceId }: { lang
             <span className="total">{d.total}</span><span className="total">{euros(total, lang)}</span>
           </div>
 
+          <div className="policy-box">
+            <strong>{pol.prepTitle}</strong>
+            <p>{pol.prep}</p>
+            <strong>{pol.cancelTitle}</strong>
+            <p>{pol.cancel}</p>
+          </div>
+          <label className="check field">
+            <input type="checkbox" required />
+            <span>{pol.accept}</span>
+          </label>
           <label className="check field">
             <input type="checkbox" required checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} />
             <span>{d.consent} <Link href={`/${lang}/privacy`} target="_blank">{d.privacy}</Link>.</span>
