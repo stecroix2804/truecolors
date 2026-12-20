@@ -7,6 +7,8 @@ Ces étapes demandent de créer des comptes au nom de Katerina. Comptez environ 
 2. S'il est libre, l'acheter au nom de Katerina.
 3. **E-mail contact@truecolorsbykat.lu** : la plupart des registraires proposent une petite boîte e-mail pour 1 à 3 € par mois (chez OVH, « MX Plan », par exemple). Choisir cette option au moment de l'achat.
 
+> **Pour démarrer avec une adresse Gmail** : c'est possible. Après la mise en ligne, mettez l'adresse Gmail de Katerina dans **Réglages > E-mail de contact** de l'espace Katerina. Elle s'affichera sur le site et recevra les avis de réservation. Les réponses des clientes y arriveront aussi. Les e-mails de confirmation partent de `reservation@truecolorsbykat.lu` (étape 4), une adresse d'envoi qui ne nécessite aucune boîte mail. Une vraie boîte contact@truecolorsbykat.lu pourra être ajoutée plus tard sans rien changer au site.
+
 ## 2. La base de données : Supabase (gratuit)
 1. Créer un compte sur supabase.com, puis un projet « truecolors », **région Europe (Frankfurt)** pour le RGPD.
 2. Menu **SQL Editor** > New query : coller tout le contenu du fichier `supabase/schema.sql`, puis cliquer sur **Run**.
@@ -48,7 +50,7 @@ Sans Resend, le site fonctionne quand même, mais aucun e-mail n'est envoyé (ni
 | `ADMIN_PASSWORD` | le mot de passe de l'espace Katerina (long !) |
 | `SESSION_SECRET` | une longue suite de caractères au hasard (au moins 32) |
 | `RESEND_API_KEY` | la clé Resend (facultatif) |
-| `EMAIL_FROM` | `True Colors by Kat <contact@truecolorsbykat.lu>` |
+| `EMAIL_FROM` | `True Colors by Kat <reservation@truecolorsbykat.lu>` (aucune boîte nécessaire) |
 
 4. Cliquer sur **Deploy**.
 5. Menu **Settings > Domains** : ajouter `truecolorsbykat.lu`, puis recopier chez le registraire les lignes DNS que Vercel indique.

@@ -62,14 +62,16 @@ export async function confirmBooking(bookingId: string, paymentIntent: string | 
      ${settings.address ? `<p>${fr ? "Adresse" : "Address"} : ${escapeHtml(settings.address)}</p>` : ""}
      ${invoiceLink ? `<p><a href="${invoiceLink}">${fr ? "Voir ma facture" : "View my invoice"}</a></p>` : ""}
      <p>${fr ? "Pour toute question, répondez simplement à cet e-mail." : "Any questions? Just reply to this email."}</p>
-     <p>Katerina – True Colors by Kat</p>`);
+     <p>Katerina – True Colors by Kat</p>`,
+    settings.email);
 
   await sendEmail(settings.email,
     `Nouvelle réservation : ${client.first_name} ${client.last_name} – ${formatDateTime(booking.starts_at, "fr")}`,
     `<p><strong>${escapeHtml(service.name_fr)}</strong><br>${formatDateTime(booking.starts_at, "fr")}</p>
      <p>${escapeHtml(client.first_name)} ${escapeHtml(client.last_name)}<br>${escapeHtml(client.email)}<br>${escapeHtml(client.phone)}</p>
      ${booking.client_message ? `<p>Message : ${escapeHtml(booking.client_message)}</p>` : ""}
-     <p>Payé : ${euros(booking.total_cents)}${booking.discount_code ? ` (code ${escapeHtml(booking.discount_code)})` : ""}</p>`);
+     <p>Payé : ${euros(booking.total_cents)}${booking.discount_code ? ` (code ${escapeHtml(booking.discount_code)})` : ""}</p>`,
+    client.email);
 }
 
 async function createInvoiceForBooking(booking: Booking, client: Client, service: Service, vatRate: number) {
