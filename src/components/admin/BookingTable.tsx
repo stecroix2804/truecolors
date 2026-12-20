@@ -40,8 +40,15 @@ export default function BookingTable({ rows, showActions = true }: { rows: Booki
                     <details style={{ display: "inline-block", marginLeft: 6 }}>
                       <summary className="btn ghost small" style={{ listStyle: "none" }}>Cancel…</summary>
                       <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 6 }}>
-                        <form action={cancelBookingAction}><input type="hidden" name="id" value={b.id} /><input type="hidden" name="refund" value="1" /><button className="btn danger small">Cancel and refund</button></form>
-                        <form action={cancelBookingAction}><input type="hidden" name="id" value={b.id} /><button className="btn ghost small">Cancel without refund</button></form>
+                        <form action={cancelBookingAction} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                          <input type="hidden" name="id" value={b.id} />
+                          <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: "0.85rem", fontWeight: 400, whiteSpace: "normal", maxWidth: 220 }}>
+                            <input type="checkbox" name="remove" style={{ width: "auto" }} /> Also remove this time from the website
+                          </label>
+                          <button className="btn danger small" name="refund" value="1">Cancel and refund</button>
+                          <button className="btn ghost small" name="refund" value="0">Cancel without refund</button>
+                          <span className="muted" style={{ fontSize: "0.8rem", whiteSpace: "normal", maxWidth: 220 }}>The client receives a cancellation email.</span>
+                        </form>
                       </div>
                     </details>
                   )}

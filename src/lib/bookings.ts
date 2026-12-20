@@ -99,7 +99,11 @@ async function createInvoiceForBooking(booking: Booking, client: Client, service
 }
 
 /** Cancels a booking and, if it was paid, refunds the client through Stripe. */
-export async function cancelBooking(bookingId: string, refund: boolean): Promise<void> {
+/**
+ * Cancels a booking: optional refund, e-mail to the client. The time is offered again
+ * on the website (default), or removed from the availability when reopen is false.
+ */
+export async function cancelBooking(bookingId: string, refund: boolean, reopen = true): Promise<void> {
   const { data: booking } = await db().from("bookings").select("*").eq("id", bookingId).maybeSingle<Booking>();
   if (!booking || booking.status === "cancelled") return;
   let refunded = booking.refunded;
@@ -108,4 +112,34 @@ export async function cancelBooking(bookingId: string, refund: boolean): Promise
     refunded = true;
   }
   await db().from("bookings").update({ status: "cancelled", refunded }).eq("id", bookingId);
+
+  if (!reopen) {
+    await db().from("available_slots").delete().gte("starts_at", booking.starts_at).lt("starts_at", booking.ends_at);
+  }
+
+  if (booking.status !== "confirmed") return; // nothing was confirmed to the client
+  const [{ data: client }, { data: service }, settings] = await Promise.all([
+    db().from("clients").select("*").eq("id", booking.client_id).single<Client>(),
+    db().from("services").select("*").eq("id", booking.service_id).single<Service>(),
+    getSettings(),
+  ]);
+  if (!client) return;
+  const lang = client.language;
+  const fr = lang === "fr";
+  const when = formatDateTime(booking.starts_at, lang);
+  const serviceName = service ? (fr ? service.name_fr || service.name_en : service.name_en || service.name_fr) : "";
+  const refundLine = refunded && booking.total_cents > 0
+    ? (fr ? `Le montant de ${euros(booking.total_cents, lang)} vous est remboursé sur votre carte ; il apparaîtra d'ici 5 à 10 jours selon votre banque.`
+          : `The amount of ${euros(booking.total_cents, lang)} is refunded to your card; it will appear within 5 to 10 days depending on your bank.`)
+    : "";
+  await sendEmail(client.email,
+    fr ? `Votre séance du ${when} est annulée` : `Your session on ${when} is cancelled`,
+    `<p>${fr ? "Bonjour" : "Hello"} ${escapeHtml(client.first_name)},</p>
+     <p>${fr ? "Votre séance suivante a été annulée :" : "The following session has been cancelled:"}</p>
+     <p><strong>${escapeHtml(serviceName)}</strong><br>${when}</p>
+     ${refundLine ? `<p>${refundLine}</p>` : ""}
+     <p>${fr ? "Vous pouvez réserver une nouvelle date quand vous le souhaitez :" : "You can book a new date whenever you like:"} <a href="${siteUrl()}/${lang}/book">${siteUrl().replace(/^https?:\/\//, "")}/${lang}/book</a></p>
+     <p>${fr ? "Pour toute question, répondez simplement à cet e-mail." : "Any questions? Just reply to this email."}</p>
+     <p>Katerina – True Colors by Kat</p>`,
+    settings.email);
 }

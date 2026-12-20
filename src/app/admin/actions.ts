@@ -38,7 +38,7 @@ export async function logout() {
 
 export async function cancelBookingAction(form: FormData) {
   await requireAdmin();
-  await cancelBooking(s(form, "id"), s(form, "refund") === "1");
+  await cancelBooking(s(form, "id"), s(form, "refund") === "1", form.get("remove") !== "on");
   revalidatePath("/admin", "layout");
 }
 

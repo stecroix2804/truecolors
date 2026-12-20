@@ -1,13 +1,16 @@
 import { db } from "@/lib/db";
 import { formatDate, formatTime, luxDateString } from "@/lib/time";
 import { addSlots, deleteSlot } from "../../actions";
+import { PENDING_HOLD_MINUTES } from "@/lib/slots";
 
 export default async function Availability() {
   const nowIso = new Date().toISOString();
   const [{ data: slots }, { data: bookings }] = await Promise.all([
     db().from("available_slots").select("id,starts_at").gte("starts_at", nowIso).order("starts_at"),
+    // Confirmed bookings, and payments started less than 30 minutes ago (abandoned ones free the time again)
     db().from("bookings").select("starts_at,ends_at,status,clients(first_name,last_name)")
-      .gte("ends_at", nowIso).in("status", ["pending", "confirmed", "completed"]),
+      .gte("ends_at", nowIso)
+      .or(`status.in.(confirmed,completed),and(status.eq.pending,created_at.gt.${new Date(Date.now() - PENDING_HOLD_MINUTES * 60000).toISOString()})`),
   ]);
 
   // Group the offered times by day, and show who booked each one.
