@@ -11,7 +11,7 @@ create table if not exists settings (
   business_name text not null default 'True Colors by Kat',
   owner_name text not null default 'Katerina',
   address text not null default 'Kehlen, Luxembourg',
-  email text not null default 'contact@truecolorsbykat.lu',
+  email text not null default 'truecolorsbykat@gmail.com',
   phone text not null default '',
   vat_number text not null default '',          -- e.g. LU12345678, empty if not VAT-registered
   business_permit text not null default '',     -- autorisation d'établissement number

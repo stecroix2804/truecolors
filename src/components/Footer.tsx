@@ -14,7 +14,7 @@ export default function Footer({ lang, settings }: { lang: Lang; settings: Setti
         </div>
         <div>
           <strong>{d.footer.contact}</strong>
-          <div><a href={`mailto:${settings?.email || "contact@truecolorsbykat.lu"}`}>{settings?.email || "contact@truecolorsbykat.lu"}</a></div>
+          <div><a href={`mailto:${settings?.email || "truecolorsbykat@gmail.com"}`}>{settings?.email || "truecolorsbykat@gmail.com"}</a></div>
           {settings?.phone && <div>{settings.phone}</div>}
           <div><a href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Instagram @{ig}</a></div>
         </div>
