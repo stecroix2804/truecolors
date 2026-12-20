@@ -34,14 +34,14 @@ export default function PostEditor({ post, supabaseUrl, supabaseAnonKey }: { pos
     <form action={savePost} className="card">
       <input type="hidden" name="id" value={post?.id ?? ""} />
       <div className="row">
-        <div className="field"><label>Title (French)</label><input name="title_fr" defaultValue={post?.title_fr} /></div>
         <div className="field"><label>Title (English)</label><input name="title_en" defaultValue={post?.title_en} required /></div>
+        <div className="field"><label>Title (French)</label><input name="title_fr" defaultValue={post?.title_fr} placeholder="Translated automatically if empty" /></div>
       </div>
       <div className="row">
-        <div className="field"><label>Text (French)</label><textarea name="body_fr" defaultValue={post?.body_fr} style={{ minHeight: 260 }} /></div>
         <div className="field"><label>Text (English)</label><textarea name="body_en" defaultValue={post?.body_en} style={{ minHeight: 260 }} /></div>
+        <div className="field"><label>Text (French)</label><textarea name="body_fr" defaultValue={post?.body_fr} style={{ minHeight: 260 }} placeholder="Translated automatically if empty" /></div>
       </div>
-      <p className="muted" style={{ fontSize: "0.85rem", marginTop: -8 }}>If one language is left empty, visitors see the text in the other language.</p>
+      <p className="muted" style={{ fontSize: "0.85rem", marginTop: -8 }}>Write in English and leave the French empty: it is translated automatically when you save. You can then correct the French and save again.</p>
 
       <div className="row">
         <div className="field">
@@ -62,6 +62,7 @@ export default function PostEditor({ post, supabaseUrl, supabaseAnonKey }: { pos
       </div>
       {error && <p className="error">{error}</p>}
 
+      {post && <label className="check field"><input type="checkbox" name="retranslate" value="1" /> Re-translate the French text from the English (replaces the French)</label>}
       <div className="field" style={{ maxWidth: 300 }}>
         <label>Status</label>
         <select name="published" defaultValue={post?.published ? "1" : "0"}><option value="0">Draft (hidden)</option><option value="1">Published on the site</option></select>
