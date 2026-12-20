@@ -7,7 +7,6 @@ import { db } from "@/lib/db";
 import { cancelBooking } from "@/lib/bookings";
 import { getSettings } from "@/lib/data";
 import { vatIncluded } from "@/lib/money";
-import { fillFrench } from "@/lib/translate";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const cents = (v: string) => Math.round(parseFloat(v.replace(",", ".")) * 100);
@@ -142,7 +141,6 @@ export async function saveService(form: FormData) {
     sort_order: parseInt(s(form, "sort_order") || "0"), active: s(form, "active") === "1",
   };
   if (!(row.name_en || row.name_fr) || !(row.duration_minutes > 0) || !(row.price_cents >= 0)) throw new Error("Invalid fields");
-  await fillFrench(row, ["name", "description"], s(form, "retranslate") === "1");
   if (id) fail((await db().from("services").update(row).eq("id", id)).error);
   else fail((await db().from("services").insert(row)).error);
   revalidatePath("/admin/services");
@@ -216,7 +214,6 @@ export async function savePost(form: FormData) {
     title_fr: s(form, "title_fr"), title_en: s(form, "title_en"), body_fr: s(form, "body_fr"), body_en: s(form, "body_en"),
     cover_url: s(form, "cover_url"), video_url: s(form, "video_url"), published,
   };
-  await fillFrench(row, ["title", "body"], s(form, "retranslate") === "1");
   if (id) {
     const { data: old } = await db().from("posts").select("published_at").eq("id", id).single();
     if (published && !old?.published_at) row.published_at = new Date().toISOString();

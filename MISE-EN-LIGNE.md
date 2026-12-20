@@ -34,14 +34,6 @@ Conseil : faire d'abord un essai en **mode test** de Stripe, avec la carte 4242 
 
 Sans Resend, le site fonctionne quand même, mais aucun e-mail n'est envoyé (ni à la cliente, ni à Katerina).
 
-## 4 bis. La traduction automatique : DeepL (gratuit, facultatif)
-Katerina écrit ses articles et ses prestations en anglais. Si le champ français est vide, il est traduit automatiquement à l'enregistrement, et elle peut ensuite le corriger.
-1. Créer un compte **DeepL API Free** sur deepl.com/pro-api. Une carte est demandée pour vérifier l'identité, mais rien n'est facturé sur l'offre gratuite (500 000 caractères par mois).
-2. Dans le compte, ouvrir **API Keys** et copier la clé, qui se termine par `:fx`.
-3. L'ajouter dans Vercel sous le nom `DEEPL_API_KEY`, puis redéployer.
-
-Sans cette clé, le site fonctionne : le texte anglais s'affiche simplement aussi en version française.
-
 ## 5. L'hébergement : Vercel (gratuit)
 1. Créer un compte sur vercel.com **avec le compte GitHub** qui contient ce code.
 2. Cliquer sur **Add New > Project** et choisir le dépôt `truecolors`.
@@ -58,7 +50,6 @@ Sans cette clé, le site fonctionne : le texte anglais s'affiche simplement auss
 | `ADMIN_PASSWORD` | le mot de passe de l'espace Katerina (long !) |
 | `SESSION_SECRET` | une longue suite de caractères au hasard (au moins 32) |
 | `RESEND_API_KEY` | la clé Resend (facultatif) |
-| `DEEPL_API_KEY` | la clé DeepL (facultatif) |
 | `EMAIL_FROM` | `True Colors by Kat <reservation@truecolorsbykat.lu>` (aucune boîte nécessaire) |
 
 4. Cliquer sur **Deploy**.
