@@ -100,11 +100,18 @@ p { margin: 0 0 1em; }
 .points li { padding: 14px 18px; background: var(--paper); border-radius: 999px; border: 1px solid var(--line); text-align: center; }
 
 .post-card { padding: 0; overflow: hidden; }
-.post-card .cover { aspect-ratio: 4 / 3; background: var(--rose); object-fit: cover; width: 100%; }
+.post-card .cover-wrap { position: relative; }
+.post-card .cover { aspect-ratio: 4 / 3; background: var(--rose); object-fit: cover; width: 100%; display: block; pointer-events: none; }
+.post-card .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.post-card .play::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--plum); }
 .post-card .body { padding: 20px 22px 24px; }
 .post-body { white-space: pre-wrap; font-size: 1.08rem; }
 .post-media { margin: 28px 0; border-radius: var(--radius); overflow: hidden; }
-.post-media video, .post-media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
+.post-media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
+.post-media.portrait iframe { aspect-ratio: 9 / 16; max-height: 85vh; width: auto; max-width: 100%; margin: 0 auto; }
+/* Uploaded videos keep their own shape (square, portrait…) and use the full width, up to the screen height. */
+.post-media.file { overflow: visible; }
+.post-media.file video { display: block; width: 100%; height: auto; max-height: 85vh; margin: 0 auto; border-radius: var(--radius); background: transparent; }
 
 /* Footer */
 .footer { border-top: 1px solid var(--line); padding: 48px 0 32px; font-size: 0.92rem; color: var(--muted); }
